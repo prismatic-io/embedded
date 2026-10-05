@@ -12,6 +12,7 @@ on:
           - embedded
           - solis-core
           - solis-react
+          - vite-plugin-prismatic
       bump:
         description: "Version bump type"
         required: true

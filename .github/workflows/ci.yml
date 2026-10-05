@@ -23,6 +23,7 @@ jobs:
             embedded:
               - 'packages/embedded/**'
               - 'examples/example-embedded-app/**'
+              - 'packages/vite-plugin-prismatic/**'
               - 'bun.lock'
               - 'package.json'
               - 'mise.toml'

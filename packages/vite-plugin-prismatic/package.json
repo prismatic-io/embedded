@@ -1,0 +1,81 @@
+{
+  "name": "@prismatic-io/vite-plugin-prismatic",
+  "description": "Vite dev-server plugin for building against Prismatic locally — mints embedded JWTs without a backend.",
+  "keywords": [
+    "prismatic",
+    "vite",
+    "vite-plugin",
+    "embedded",
+    "iPaaS",
+    "integration"
+  ],
+  "homepage": "https://prismatic.io",
+  "bugs": {
+    "url": "https://github.com/prismatic-io/embedded"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prismatic-io/embedded.git",
+    "directory": "packages/vite-plugin-prismatic"
+  },
+  "license": "MIT",
+  "version": "0.0.0",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "bun run build",
+    "test": "vitest run",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "lint:fix": "biome lint --write .",
+    "check": "biome check --write .",
+    "check:ci": "biome check .",
+    "typecheck": "tsc",
+    "knip": "knip",
+    "publint": "publint",
+    "attw": "attw --pack . --profile node16"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.0.3"
+  },
+  "peerDependencies": {
+    "vite": "^8.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.2",
+    "@biomejs/biome": "2.4.11",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.12.2",
+    "knip": "^6.11.0",
+    "publint": "^0.3.18",
+    "tsdown": "^0.22.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.2.2",
+    "vitest": "^4.1.5"
+  }
+}

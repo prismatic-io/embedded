@@ -5,7 +5,7 @@
   "workspaces": ["packages/*"],
   "scripts": {
     "build": "bun run --filter './packages/*' build",
-    "test": "bun run --filter @prismatic-io/embedded test",
+    "test": "bun run --filter @prismatic-io/embedded --filter @prismatic-io/vite-plugin-prismatic test",
     "test:browser": "bun run --filter @prismatic-io/embedded test:browser",
     "test:solis": "bun run --filter './packages/solis-*' test",
     "format": "bun run --filter './packages/*' format",

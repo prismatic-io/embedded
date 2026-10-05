@@ -120,10 +120,10 @@ fi
 """
 
 [tasks.release]
-description = "Trigger a release (usage: mise run release -- embedded|solis-core|solis-react patch|minor|major|preview [branch])"
+description = "Trigger a release (usage: mise run release -- embedded|solis-core|solis-react|vite-plugin-prismatic patch|minor|major|preview [branch])"
 usage = '''
 arg "<package>" help="Package to release" {
-  choices "embedded" "solis-core" "solis-react"
+  choices "embedded" "solis-core" "solis-react" "vite-plugin-prismatic"
 }
 arg "<bump>" help="Version bump type" {
   choices "patch" "minor" "major" "preview"
