@@ -2,6 +2,7 @@
 
 import type { InstancesApi } from "./configuration.js";
 import type { ConnectionsApi } from "./connections.js";
+import type { ExecutionsApi } from "./executions.js";
 import type { MarketplaceApi } from "./marketplace.js";
 
 /** Release candidates use distinct identifiers; stable majors move only for breaking changes.
@@ -40,6 +41,7 @@ export type FeatureName =
   | "configuration.connections"
   | "userConfiguration.connections"
   | "connections.definitions"
+  | "executions"
   | "host.openExternalUrl";
 
 export interface ServerInfo {
@@ -71,6 +73,7 @@ export interface PrismaticApi {
   connections: ConnectionsApi;
   marketplace: MarketplaceApi;
   instances: InstancesApi;
+  executions: ExecutionsApi;
 }
 
 /**

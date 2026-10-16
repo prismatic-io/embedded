@@ -1,9 +1,12 @@
+import type { Action } from "./action.js";
+import type { BaseErrorCode } from "./errors.js";
 import type {
   ConfigurationOperationError,
   ConfigurationState,
   ConnectionState,
   CreateConnectionPermissionReason,
   CreateInstanceInput,
+  ExecutionOperationError,
   InitializeConfigurationInput,
   InstanceState,
   InvokeConfigurationFunctionInput,
@@ -14,8 +17,13 @@ import type {
   UpdateInstanceDetailsInput,
   UserConfigurationState,
 } from "./protocol/index.js";
-import type { Action } from "./action.js";
-import type { BaseErrorCode } from "./errors.js";
+
+export type { ExecutionOperationError } from "./protocol/executions.js";
+export type ExecutionResource<T> = Resource<
+  T,
+  ExecutionOperationError,
+  { refresh: Action<void, void, ExecutionOperationError> }
+>;
 
 export type {
   ConnectionPermissionReason,

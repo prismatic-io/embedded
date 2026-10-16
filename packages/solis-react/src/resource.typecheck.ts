@@ -112,7 +112,11 @@ type PublicApi = typeof import("./index.js");
  * Hooks that read nothing: the action observer and the client escape hatch. A server
  * function is an action its component owns.
  */
-type NonReadHooks = "useAction" | "usePrismaticClient" | "useServerFunction";
+type NonReadHooks =
+  | "useAction"
+  | "usePrismaticClient"
+  | "useServerFunction"
+  | "useExecutionPayload";
 
 type RootReadHooks = {
   [K in keyof PublicApi as K extends `use${string}`
@@ -207,7 +211,7 @@ export const noArgumentHooksTakeNothing: [
 
 type ObjectHooksWithOtherArguments = {
   [K in ObjectArgumentHooks]: Parameters<PublicApi[K]> extends
-    | [object]
+    | [object | null]
     | [object?]
     ? Parameters<PublicApi[K]>[0] extends string | null | undefined
       ? K

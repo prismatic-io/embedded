@@ -17,6 +17,7 @@
  *   standing in for the API's per-user `allowUpdate`, `allowDeploy` and `allowRemove`.
  */
 
+import { newMessagePortRpcSession, type RpcStub, RpcTarget } from "capnweb";
 import {
   type AuthenticatedUser,
   type ConfigurationConnectionOptions,
@@ -71,7 +72,12 @@ import {
   type UserConfigurationState,
   type UserConfigurationTarget,
 } from "../protocol/index.js";
-import { newMessagePortRpcSession, type RpcStub, RpcTarget } from "capnweb";
+import {
+  type FakeExecutionOptions,
+  type FakeExecutionSeed,
+  FakeExecutionStore,
+  FakeExecutionsApi,
+} from "./fakeExecutions.js";
 import {
   fakeConnectionPermissions,
   fakeInstancePermissions,
@@ -95,6 +101,7 @@ const FAKE_FEATURES: FeatureName[] = [
   "instances.upgrade",
   "configuration.connections",
   "connections.definitions",
+  "executions",
   "host.openExternalUrl",
 ];
 
@@ -428,6 +435,13 @@ export const fakeUserConfigurationRecord = ({
 });
 
 export interface FakeStores {
+  executions?: FakeExecutionStore;
+  authorizeExecution?: (scope: {
+    instanceId: string;
+    executionId?: string;
+    principal: string;
+  }) => void;
+  executionPayload?: FakeExecutionOptions["payload"];
   connections: FakeCollection<ConnectionState>;
   integrations: FakeCollection<MarketplaceIntegrationState>;
   instances: FakeCollection<InstanceRecord>;
@@ -2476,6 +2490,7 @@ export class FakePrismaticApi extends RpcTarget implements PrismaticApi {
   #connections: FakeConnectionsApi;
   #marketplace: FakeMarketplaceApi;
   #instances: FakeInstancesApi;
+  #executions: FakeExecutionsApi;
   #loadedFlowApiKeys: LoadedFlowApiKeys = new Map();
 
   constructor(
@@ -2489,6 +2504,13 @@ export class FakePrismaticApi extends RpcTarget implements PrismaticApi {
     this.#host = host;
     const assertLive = () => this.#assertLive();
     const principal = principalOf(jwt);
+    this.#executions = new FakeExecutionsApi({
+      store: stores.executions ?? new FakeExecutionStore(),
+      assertLive,
+      authorize: (scope) =>
+        stores.authorizeExecution?.({ ...scope, principal }),
+      payload: stores.executionPayload,
+    });
     this.#connections = new FakeConnectionsApi(stores, principal, assertLive);
     this.#marketplace = new FakeMarketplaceApi(
       stores,
@@ -2525,6 +2547,19 @@ export class FakePrismaticApi extends RpcTarget implements PrismaticApi {
   get instances(): FakeInstancesApi {
     this.#assertLive();
     return this.#instances;
+  }
+
+  get executions(): FakeExecutionsApi {
+    this.#assertLive();
+    return this.#executions;
+  }
+
+  static executionStreams(api: FakePrismaticApi) {
+    return FakeExecutionsApi.openStreams(api.#executions);
+  }
+
+  static flushExecutions(api: FakePrismaticApi) {
+    FakeExecutionsApi.flush(api.#executions);
   }
 
   /** Asks the host to open a URL the way the real frame does during OAuth. `false` when
@@ -2570,6 +2605,7 @@ export class FakePrismaticApi extends RpcTarget implements PrismaticApi {
 
   static revoke(api: FakePrismaticApi) {
     api.#revoked = true;
+    FakeExecutionsApi.revoke(api.#executions);
     FakeConnectionsApi.stop(api.#connections);
     api.#stores.connections.closeAll();
     api.#stores.integrations.closeAll();
@@ -2643,6 +2679,18 @@ export class FakePreAuthApi extends RpcTarget {
     return { ...serverInfo(this.protocol), features: this.features };
   }
 
+  static executionStreams(root: FakePreAuthApi) {
+    return root.#api ? FakePrismaticApi.executionStreams(root.#api) : 0;
+  }
+
+  static flushExecutions(root: FakePreAuthApi) {
+    if (root.#api) FakePrismaticApi.flushExecutions(root.#api);
+  }
+
+  static revoke(root: FakePreAuthApi) {
+    if (root.#api) FakePrismaticApi.revoke(root.#api);
+  }
+
   async authenticate(jwt: string): Promise<FakePrismaticApi> {
     if (!jwt) throw new Error("authenticate requires a non-empty jwt");
     this.authCount += 1;
@@ -2661,6 +2709,9 @@ export class FakePreAuthApi extends RpcTarget {
 export interface FakeFrameOptions {
   /** Override capability discovery to model an older frame. */
   features?: FeatureName[];
+  executions?: FakeExecutionSeed[];
+  authorizeExecution?: FakeStores["authorizeExecution"];
+  executionPayload?: FakeExecutionOptions["payload"];
   /** Origin the fake frame claims to post from. Defaults to the app origin. */
   origin?: string;
   /** Skip the READY post entirely, to exercise the boot timeout path. */
@@ -2703,6 +2754,7 @@ export interface FakeFrameOptions {
 }
 
 export interface FakeFrame {
+  executions: FakeExecutionStore;
   /** Store behind `api.connections`. `set()` is an out-of-band write that open `state()`
    * streams see after the next read through the session. */
   connections: FakeCollection<ConnectionState>;
@@ -2765,7 +2817,11 @@ export const installFakeFrame = (options: FakeFrameOptions = {}): FakeFrame => {
   } = options;
 
   const userRecords = new FakeCollection(userConfigurationRecords);
+  const executionStore = new FakeExecutionStore(options.executions);
   const stores: FakeStores = {
+    executions: executionStore,
+    authorizeExecution: options.authorizeExecution,
+    executionPayload: options.executionPayload,
     connections: new FakeCollection(connections),
     integrations: new FakeCollection(integrations),
     instances: new FakeCollection(instances.map(toRecord)),
@@ -2854,9 +2910,14 @@ export const installFakeFrame = (options: FakeFrameOptions = {}): FakeFrame => {
   ];
 
   const openStreams = () =>
-    collections().reduce((total, c) => total + c.openStreams(), 0);
+    collections().reduce((total, c) => total + c.openStreams(), 0) +
+    roots.reduce(
+      (total, root) => total + FakePreAuthApi.executionStreams(root),
+      0,
+    );
 
   return {
+    executions: executionStore,
     connections: stores.connections,
     integrations: stores.integrations,
     instances: stores.instances,
@@ -2872,12 +2933,14 @@ export const installFakeFrame = (options: FakeFrameOptions = {}): FakeFrame => {
       for (let round = 0; round < 20 && openStreams() !== last; round += 1) {
         last = openStreams();
         for (const c of collections()) c.flush();
+        for (const root of roots) FakePreAuthApi.flushExecutions(root);
         await new Promise((resolve) => setTimeout(resolve, 10));
       }
     },
     restore: () => {
       for (const timer of timers) clearTimeout(timer);
       watchOf(stores).stop();
+      for (const root of roots) FakePreAuthApi.revoke(root);
       document.createElement = realCreateElement;
     },
   };

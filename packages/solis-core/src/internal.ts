@@ -16,6 +16,7 @@ export {
 export { disposeAll, disposeQuietly } from "./dispose.js";
 export {
   toConnectionError,
+  toExecutionError,
   toMarketplaceIntegrationError,
   toPrismaticError,
 } from "./errors.js";

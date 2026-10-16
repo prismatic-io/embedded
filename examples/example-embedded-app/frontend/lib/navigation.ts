@@ -73,6 +73,11 @@ export const prismaticNav: NavItem[] = [
     icon: Gauge,
   },
   {
+    title: "Execution Debugger",
+    to: "/examples/execution-debugger",
+    icon: Workflow,
+  },
+  {
     title: "Embedded Workflow Builder",
     to: "/examples/workflow-builder",
     icon: Waypoints,

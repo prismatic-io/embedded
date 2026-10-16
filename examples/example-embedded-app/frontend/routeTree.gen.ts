@@ -16,6 +16,7 @@ import { Route as ExamplesChatBotRouteImport } from './routes/examples/chat-bot'
 import { Route as ExamplesConnectionsRouteImport } from './routes/examples/connections'
 import { Route as ExamplesDashboardRouteImport } from './routes/examples/dashboard'
 import { Route as ExamplesEditInstanceConfigurationRouteImport } from './routes/examples/edit-instance-configuration'
+import { Route as ExamplesExecutionDebuggerRouteImport } from './routes/examples/execution-debugger'
 import { Route as ExamplesHeadlessConfigurationRouteImport } from './routes/examples/headless-configuration'
 import { Route as ExamplesHeadlessOneClickListRouteImport } from './routes/examples/headless-one-click-list'
 import { Route as ExamplesHeadlessPresentationModesRouteImport } from './routes/examples/headless-presentation-modes'
@@ -63,6 +64,12 @@ const ExamplesEditInstanceConfigurationRoute =
   ExamplesEditInstanceConfigurationRouteImport.update({
     id: '/examples/edit-instance-configuration',
     path: '/examples/edit-instance-configuration',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ExamplesExecutionDebuggerRoute =
+  ExamplesExecutionDebuggerRouteImport.update({
+    id: '/examples/execution-debugger',
+    path: '/examples/execution-debugger',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ExamplesHeadlessConfigurationRoute =
@@ -129,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/examples/connections': typeof ExamplesConnectionsRoute
   '/examples/dashboard': typeof ExamplesDashboardRoute
   '/examples/edit-instance-configuration': typeof ExamplesEditInstanceConfigurationRoute
+  '/examples/execution-debugger': typeof ExamplesExecutionDebuggerRoute
   '/examples/headless-configuration': typeof ExamplesHeadlessConfigurationRoute
   '/examples/headless-one-click-list': typeof ExamplesHeadlessOneClickListRoute
   '/examples/headless-presentation-modes': typeof ExamplesHeadlessPresentationModesRoute
@@ -148,6 +156,7 @@ export interface FileRoutesByTo {
   '/examples/connections': typeof ExamplesConnectionsRoute
   '/examples/dashboard': typeof ExamplesDashboardRoute
   '/examples/edit-instance-configuration': typeof ExamplesEditInstanceConfigurationRoute
+  '/examples/execution-debugger': typeof ExamplesExecutionDebuggerRoute
   '/examples/headless-configuration': typeof ExamplesHeadlessConfigurationRoute
   '/examples/headless-one-click-list': typeof ExamplesHeadlessOneClickListRoute
   '/examples/headless-presentation-modes': typeof ExamplesHeadlessPresentationModesRoute
@@ -168,6 +177,7 @@ export interface FileRoutesById {
   '/examples/connections': typeof ExamplesConnectionsRoute
   '/examples/dashboard': typeof ExamplesDashboardRoute
   '/examples/edit-instance-configuration': typeof ExamplesEditInstanceConfigurationRoute
+  '/examples/execution-debugger': typeof ExamplesExecutionDebuggerRoute
   '/examples/headless-configuration': typeof ExamplesHeadlessConfigurationRoute
   '/examples/headless-one-click-list': typeof ExamplesHeadlessOneClickListRoute
   '/examples/headless-presentation-modes': typeof ExamplesHeadlessPresentationModesRoute
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/examples/connections'
     | '/examples/dashboard'
     | '/examples/edit-instance-configuration'
+    | '/examples/execution-debugger'
     | '/examples/headless-configuration'
     | '/examples/headless-one-click-list'
     | '/examples/headless-presentation-modes'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/examples/connections'
     | '/examples/dashboard'
     | '/examples/edit-instance-configuration'
+    | '/examples/execution-debugger'
     | '/examples/headless-configuration'
     | '/examples/headless-one-click-list'
     | '/examples/headless-presentation-modes'
@@ -227,6 +239,7 @@ export interface FileRouteTypes {
     | '/examples/connections'
     | '/examples/dashboard'
     | '/examples/edit-instance-configuration'
+    | '/examples/execution-debugger'
     | '/examples/headless-configuration'
     | '/examples/headless-one-click-list'
     | '/examples/headless-presentation-modes'
@@ -247,6 +260,7 @@ export interface RootRouteChildren {
   ExamplesConnectionsRoute: typeof ExamplesConnectionsRoute
   ExamplesDashboardRoute: typeof ExamplesDashboardRoute
   ExamplesEditInstanceConfigurationRoute: typeof ExamplesEditInstanceConfigurationRoute
+  ExamplesExecutionDebuggerRoute: typeof ExamplesExecutionDebuggerRoute
   ExamplesHeadlessConfigurationRoute: typeof ExamplesHeadlessConfigurationRoute
   ExamplesHeadlessOneClickListRoute: typeof ExamplesHeadlessOneClickListRoute
   ExamplesHeadlessPresentationModesRoute: typeof ExamplesHeadlessPresentationModesRoute
@@ -308,6 +322,13 @@ declare module '@tanstack/react-router' {
       path: '/examples/edit-instance-configuration'
       fullPath: '/examples/edit-instance-configuration'
       preLoaderRoute: typeof ExamplesEditInstanceConfigurationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/examples/execution-debugger': {
+      id: '/examples/execution-debugger'
+      path: '/examples/execution-debugger'
+      fullPath: '/examples/execution-debugger'
+      preLoaderRoute: typeof ExamplesExecutionDebuggerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/examples/headless-configuration': {
@@ -392,6 +413,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExamplesDashboardRoute: ExamplesDashboardRoute,
   ExamplesEditInstanceConfigurationRoute:
     ExamplesEditInstanceConfigurationRoute,
+  ExamplesExecutionDebuggerRoute: ExamplesExecutionDebuggerRoute,
   ExamplesHeadlessConfigurationRoute: ExamplesHeadlessConfigurationRoute,
   ExamplesHeadlessOneClickListRoute: ExamplesHeadlessOneClickListRoute,
   ExamplesHeadlessPresentationModesRoute:
@@ -407,12 +429,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

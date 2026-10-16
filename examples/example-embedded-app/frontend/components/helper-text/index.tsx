@@ -65,6 +65,7 @@ type MarkdownFileId =
   | "headless-configuration"
   | "headless-one-click-list"
   | "headless-presentation-modes"
+  | "execution-debugger"
   | "screen-configuration"
   | "translations"
   | "workflow-builder"

@@ -255,6 +255,97 @@ Once `remove` succeeds, the instance leaves every list, and its `useInstance`,
 `useConfiguration` and `useUserConfiguration` readers turn to `error` with
 `PRISMATIC_INSTANCE_REMOVED`.
 
+## Execution debugging
+
+The frame must announce the additive `executions` capability on protocol `rc-1`.
+Execution debugging is read-only and every query includes `instanceId`. Backend
+permissions decide which records and payloads the session may read.
+
+| Hook | Input (or `null` to disable) | Successful data |
+| --- | --- | --- |
+| `useExecutions` | `{ instanceId, flowId?, isTest?, cursor?, pageSize? }` | `ExecutionPage<ExecutionState>` |
+| `useExecution` | `{ instanceId, executionId }` | `ExecutionState` |
+| `useExecutionSteps` | `{ instanceId, executionId, batchId?, loopPath?, cursor?, pageSize? }` | `ExecutionPage<ExecutionStep>` |
+| `useExecutionSections` | `{ instanceId, executionId, batchId?, cursor?, pageSize? }` | `ExecutionPage<ExecutionSection>` |
+| `useExecutionLogs` | `{ instanceId, executionId, batchId?, sectionId?, unsectioned?, severity?, loopPath?, cursor?, pageSize? }` | `ExecutionPage<ExecutionLog>` |
+
+These hooks return `ExecutionResource<T>` with `actions.refresh`. Unlike
+marketplace/instance lists, execution pages contain plain DTO `items` and an opaque
+`nextCursor`, not nested item resources. Pass `nextCursor` as `cursor` to observe
+another page; reset it when changing filters. Pages are complete live snapshots,
+not deltas to append automatically. An empty page is successful. `pageSize`
+defaults to 50, with a maximum of 100. History is newest-first; steps, sections
+and logs are chronological, oldest-first. Cursors do not pin a stable historical
+snapshot as live records arrive.
+
+Structurally equal queries share a session-scoped cache entry and observation.
+The frame owns polling while its stream is observed; React starts no polling
+timer. Unmount releases the cached observation after the provider's
+`resourceIdleMs` window. Session revocation purges the cache. Execution reads and
+actions are quarantined while a changed token's session scope is being confirmed,
+so a previous identity's data is not rendered.
+
+`codeKind` distinguishes `low_code` and `code_native`. Steps are actual platform
+step results, with batch and loop metadata. CNI sections are separate, flat spans;
+labels can repeat. Use `section.id` for payload lookup and `section.sectionId`
+(the raw correlation ID) for log filtering. Never decode or reconstruct either
+ID. Low-code executions have an empty section page. `canceling` is not terminal,
+and `unknown` status must not be presented as successful or canceled.
+
+### Fetch stored payloads directly
+
+Payload summaries expose only `available: boolean | null`: `false` means verified
+absent/not applicable, `true` means present, and `null` means unknown until lazy
+lookup or a direct storage request. No payload bytes or inline result previews
+cross RPC.
+
+`useExecutionPayload()` returns an independent, component-owned action. Each
+`execute` checks authorization and mints a fresh descriptor or returns `null` for
+absent storage. Sources are `{ kind: "trigger" }`,
+`{ kind: "stepResult", stepId }`, `{ kind: "loopInputs", stepId }`, and
+`{ kind: "sectionData", sectionId }` (global section ID).
+
+```tsx
+const payload = useExecutionPayload();
+const result = await payload.execute({
+  instanceId,
+  executionId,
+  source: { kind: "stepResult", stepId },
+});
+if (result.status === "success" && result.data) {
+  const descriptor = result.data;
+  if (descriptor.head) {
+    const metadata = await fetch(descriptor.head.url, {
+      method: descriptor.head.method,
+      headers: descriptor.head.headers,
+      credentials: "omit",
+    });
+    if (!metadata.ok) throw new Error("Stored payload unavailable");
+    // Apply your size policy using content-length before downloading.
+  }
+  const response = await fetch(descriptor.get.url, {
+    method: descriptor.get.method,
+    headers: descriptor.get.headers,
+    credentials: "omit",
+  });
+  if (!response.ok) throw new Error("Stored payload unavailable");
+  // Decode according to descriptor.encoding: msgpack, json, or binary.
+}
+```
+
+Descriptors have distinct GET and optional HEAD URLs, optional method-specific
+headers, `encoding`, nullable `contentType`, and nullable `expiresAt` (unknown
+expiry). Do not persist or log signed URLs; mint another descriptor when expired.
+The SDK never fetches or decodes stored payloads. Hosts own size limits, binary
+rendering, download cancellation and cleanup, and must clear any downloaded data
+on session changes. An already issued signed URL cannot be revoked by clearing
+the SDK cache.
+
+Missing/inaccessible records and rejected requests are typed
+`ExecutionOperationError`s (`PRISMATIC_EXECUTION_NOT_FOUND`,
+`PRISMATIC_EXECUTION_FORBIDDEN`, `PRISMATIC_EXECUTION_INVALID`, or the common
+session/protocol/action errors). No new permission model is introduced.
+
 ## Configuration
 
 `useConfiguration({ instanceId, integrationVersionId? })` is one instance's

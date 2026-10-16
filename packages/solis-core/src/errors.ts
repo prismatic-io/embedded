@@ -8,6 +8,7 @@ import {
 } from "./protocol/index.js";
 import type {
   ConnectionError,
+  ExecutionOperationError,
   MarketplaceIntegrationError,
   PrismaticError,
 } from "./resource.js";
@@ -98,4 +99,11 @@ export const toConnectionError =
     "PRISMATIC_CONNECT_ABORTED",
     "PRISMATIC_CONNECT_ABANDONED",
     "PRISMATIC_POPUP_BLOCKED",
+  ]);
+
+export const toExecutionError =
+  /* @__PURE__ */ toPrismaticError<ExecutionOperationError>([
+    "PRISMATIC_EXECUTION_NOT_FOUND",
+    "PRISMATIC_EXECUTION_FORBIDDEN",
+    "PRISMATIC_EXECUTION_INVALID",
   ]);

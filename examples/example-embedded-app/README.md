@@ -29,6 +29,7 @@ That text comes from [`frontend/components/helper-text/`](frontend/components/he
 | [`workflow-builder.tsx`](frontend/routes/examples/workflow-builder.tsx)                       | `showWorkflows` for customer-built workflows.                                                                              |
 | [`workflow-contexts.tsx`](frontend/routes/examples/workflow-contexts.tsx)                     | `createWorkflow` from a context blueprint. Needs setup in Prismatic first.                                                 |
 | [`chat-bot.tsx`](frontend/routes/examples/chat-bot.tsx)                                       | A chat bot that calls the Prismatic MCP server.                                                                            |
+| [`execution-debugger.tsx`](frontend/routes/examples/execution-debugger.tsx)                 | Native Solis execution history, low-code steps, CNI sections, logs, and lazy payload inspection. |
 
 **The authentication backend is in [`server/prismatic-auth.ts`](server/prismatic-auth.ts).**
 Every embedded screen needs a signed JWT. Your server signs that JWT, because the signing key must never reach the browser.
@@ -56,11 +57,55 @@ Both files are git-ignored.
 3. Install and start the app with [Bun](https://bun.sh):
 
    ```bash
-   bun install
+   # First build the local Solis preview packages from the repository root.
+   cd ../..
+   bun install --frozen-lockfile
+   bun run --filter @prismatic-io/solis-core build
+   bun run --filter @prismatic-io/solis-react build
+   cd examples/example-embedded-app
+   bun install --force
    bun run dev
    ```
 
    The app runs at <http://localhost:3000>.
+
+   Solis dependencies use relative `file:` paths, not published preview versions.
+   After rebuilding those packages, repeat `bun install --force` here to refresh Bun's copied package artifacts.
+
+### Native execution debugger
+
+Open **Execution Debugger** in the sidebar. It uses a route-local
+`@prismatic-io/solis-react` provider with the same refreshed JWT and Prismatic URL
+as the existing embedded examples; those examples continue to use the legacy SDK.
+The configured Prismatic frame must advertise the `executions` feature. Older
+frames show an explicit unsupported-feature error instead of sample data.
+
+Select an available instance (or paste its complete opaque instance ID), select
+an execution, and browse its trace and logs. Low-code results retain loop and batch
+context; code-native runs show their separately instrumented sections. A section's
+log filter uses its raw correlation ID, while payload lookup uses its global ID.
+History, steps, sections, and logs have cursor pagination, refresh, and empty/error
+states. Observation updates come from the SDK/frame, not a host polling timer.
+
+**Inspect** opens a payload panel without fetching data. **Load payload** asks the
+frame for a fresh signed descriptor and then performs its optional HEAD and GET
+directly from the host browser, with only the descriptor's headers. Payload bytes
+never pass through the Prismatic frame. Storage CORS must allow the host origin,
+GET/HEAD, and any signed headers; exposing `Content-Length` enables size preflight.
+Unavailable or expired URLs can be retried to acquire a fresh descriptor.
+
+MessagePack and JSON get a readable preview; MessagePack binary fields become
+byte-preserving attachments rather than numeric JSON arrays. Binary and PDF data
+can be downloaded, and recognized PDF attachments offer an opt-in sandboxed local
+preview. Inspection is limited to 20 MiB, with text display truncated to 100,000
+characters. The explicit **Download without preview** option fetches the complete
+file without decoding it, including larger payloads, and may use significant
+browser memory. Changing execution, instance, or JWT releases payload state,
+aborts in-flight host requests, and revokes local object URLs.
+
+No credentials or signing keys are included in this example. Use the existing
+server-side authentication setup above for live testing. Production builds do not
+provide the dev-only authentication endpoint.
 
 ### Configuration values
 
@@ -226,6 +271,7 @@ dev-server plugins, so they run under `bun run dev` only.
 | `bun run typecheck`       | Check TypeScript without emitting files. |
 | `bun run generate-routes` | Regenerate `frontend/routeTree.gen.ts`.  |
 | `bun run check`           | Lint and format with Biome.              |
+| `bun run test:executions` | Test payload decoding, direct signed fetches, errors, cancellation, and size limits against local HTTP storage. |
 
 ## Stack
 

@@ -1,6 +1,16 @@
 /** Test doubles for host code. Requires jsdom; not part of the runtime surface. */
 
 export type {
+  FakeExecutionOptions,
+  FakeExecutionSeed,
+} from "./fakeExecutions.js";
+export {
+  FakeExecutionStore,
+  FakeExecutionsApi,
+  fakeExecutionState,
+} from "./fakeExecutions.js";
+
+export type {
   FakeConfigurationSeed,
   FakeConnectionTemplate,
   FakeEmbeddedRole,

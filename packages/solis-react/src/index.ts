@@ -6,46 +6,49 @@
  */
 
 export type {
-  ConfigurationExperience,
-  ConfigurationFlow,
-  ConnectionKind,
-  ConnectionStatus,
-  FlowSchedule,
-  HostApi,
-  InstanceFlow,
-  InstanceLifecycle,
-  JsonSchema,
-  MarketplaceFilterOptions,
-  MarketplaceOrdering,
-  Ui,
-} from "@prismatic-io/solis-core/protocol";
-export type {
   Action,
   ActionHandle,
   Configuration,
   ConfigurationActions,
   ConfigurationConnectionRequirement,
-  ConfigurationConnections,
   ConfigurationConnectionSelection,
+  ConfigurationConnections,
   ConfigurationConnectionsResource,
   ConfigurationError,
   ConfigurationPermissionReason,
   ConfigurationPermissions,
   ConfigurationResource,
   ConfigurationServerFunction,
-  Connection,
   ConnectInput,
+  Connection,
   ConnectionActions,
-  ConnectOptions,
   ConnectionError,
   ConnectionPermissionReason,
   ConnectionPermissions,
   ConnectionResource,
+  ConnectOptions,
   CreateConnectionInput,
   CreateConnectionPermissionReason,
   CreateInstanceInput,
   CreateInstancePermission,
   CreateInstancePermissionReason,
+  ExecutionLog,
+  ExecutionLogsInput,
+  ExecutionLoopEntry,
+  ExecutionOperationError,
+  ExecutionPage,
+  ExecutionPageInput,
+  ExecutionPayload,
+  ExecutionPayloadDescriptor,
+  ExecutionPayloadInput,
+  ExecutionPayloadSource,
+  ExecutionResource,
+  ExecutionScope,
+  ExecutionSection,
+  ExecutionState,
+  ExecutionStatus,
+  ExecutionStep,
+  ExecutionStepsInput,
   HostedConfigVars,
   InitializeConfigurationInput,
   Instance,
@@ -56,6 +59,7 @@ export type {
   InstanceUpdate,
   InstanceUserConfiguration,
   InvokeConfigurationFunctionInput,
+  ListExecutionsInput,
   ListInput,
   ListItem,
   ListResource,
@@ -79,6 +83,21 @@ export type {
   UserConfigurationActions,
   UserConfigurationResource,
 } from "@prismatic-io/solis-core";
+
+export type {
+  ConfigurationExperience,
+  ConfigurationFlow,
+  ConnectionKind,
+  ConnectionStatus,
+  FlowSchedule,
+  HostApi,
+  InstanceFlow,
+  InstanceLifecycle,
+  JsonSchema,
+  MarketplaceFilterOptions,
+  MarketplaceOrdering,
+  Ui,
+} from "@prismatic-io/solis-core/protocol";
 export type {
   HostedConfigurationControls,
   HostedConfigurationProps,
@@ -91,6 +110,14 @@ export type { ConfigurationInput } from "./domain/useConfiguration.js";
 export { useConfiguration } from "./domain/useConfiguration.js";
 export type { ConnectionsInput } from "./domain/useConnections.js";
 export { useConnection, useConnections } from "./domain/useConnections.js";
+export {
+  useExecution,
+  useExecutionLogs,
+  useExecutionPayload,
+  useExecutionSections,
+  useExecutionSteps,
+  useExecutions,
+} from "./domain/useExecutions.js";
 export type { InstancesInput } from "./domain/useInstances.js";
 export { useInstance, useInstances } from "./domain/useInstances.js";
 export type { MarketplaceInput } from "./domain/useMarketplace.js";

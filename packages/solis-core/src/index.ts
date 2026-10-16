@@ -1,5 +1,50 @@
 /** Headless RPC client for Prismatic. The wire contract lives at `@prismatic-io/solis-core/protocol`. */
 
+export type { Action, ActionHandle } from "./action.js";
+export type {
+  AuthedHandle,
+  Client,
+  ConfigurationStub,
+  ConnectionStub,
+  CreateClientOptions,
+  InstanceStub,
+  IntegrationStub,
+  StatefulStub,
+  UserConfigurationStub,
+} from "./client.js";
+export {
+  ConnectError,
+  createClient,
+  ProtocolMismatchError,
+} from "./client.js";
+export type { BaseErrorCode } from "./errors.js";
+export {
+  baseErrorCodes,
+  hasFeature,
+  isProtocolMismatch,
+  isSessionRevoked,
+} from "./errors.js";
+export type {
+  ExecutionLog,
+  ExecutionLogsInput,
+  ExecutionLoopEntry,
+  ExecutionObservation,
+  ExecutionOperationError,
+  ExecutionPage,
+  ExecutionPageInput,
+  ExecutionPayload,
+  ExecutionPayloadDescriptor,
+  ExecutionPayloadInput,
+  ExecutionPayloadSource,
+  ExecutionScope,
+  ExecutionSection,
+  ExecutionState,
+  ExecutionStatus,
+  ExecutionStep,
+  ExecutionStepsInput,
+  ExecutionsApi,
+  ListExecutionsInput,
+} from "./protocol/executions.js";
 // Types a runtime caller cannot avoid naming: the options bag `createClient` takes, and
 // what `serverInfo` and `hasFeature` hand back. Everything else comes from the protocol package.
 export type {
@@ -35,30 +80,6 @@ export {
   redactError,
   SESSION_REVOKED_CODE,
 } from "./protocol/index.js";
-export type { Action, ActionHandle } from "./action.js";
-export type {
-  AuthedHandle,
-  Client,
-  ConfigurationStub,
-  ConnectionStub,
-  CreateClientOptions,
-  InstanceStub,
-  IntegrationStub,
-  StatefulStub,
-  UserConfigurationStub,
-} from "./client.js";
-export {
-  ConnectError,
-  createClient,
-  ProtocolMismatchError,
-} from "./client.js";
-export type { BaseErrorCode } from "./errors.js";
-export {
-  baseErrorCodes,
-  hasFeature,
-  isProtocolMismatch,
-  isSessionRevoked,
-} from "./errors.js";
 export type {
   Configuration,
   ConfigurationActions,
@@ -67,19 +88,20 @@ export type {
   ConfigurationConnectionsResource,
   ConfigurationError,
   ConfigurationResource,
+  ConnectInput,
   Connection,
   ConnectionActions,
   ConnectionError,
   ConnectionPermissionReason,
   ConnectionPermissions,
   ConnectionResource,
-  ConnectInput,
   ConnectOptions,
   CreateConnectionInput,
   CreateConnectionPermissionReason,
   CreateInstanceInput,
   CreateInstancePermission,
   CreateInstancePermissionReason,
+  ExecutionResource,
   Instance,
   InstanceActions,
   InstanceConfiguration,
