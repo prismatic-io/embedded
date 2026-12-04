@@ -91,20 +91,20 @@
     "@arethetypeswrong/cli": "^0.18.2",
     "@biomejs/biome": "2.4.11",
     "@size-limit/preset-small-lib": "^14.3.0",
-    "@testing-library/jest-dom": "^7.0.0",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "agadoo": "^3.0.0",
     "jsdom": "^31.0.1",
-    "knip": "^6.45.1",
+    "knip": "^6.46.1",
     "publint": "^0.3.25",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "size-limit": "^14.1.0",
     "tsdown": "^0.23.7",
     "typescript": "~6.0.3",
-    "vitest": "5.1.0"
+    "vitest": "5.1.1"
   }
 }
