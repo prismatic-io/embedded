@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 import corePkg from "../solis-core/package.json" with { type: "json" };
+import pkg from "./package.json" with { type: "json" };
 
 const coreSource = (path: string) =>
   fileURLToPath(new URL(`../solis-core/src/${path}`, import.meta.url));
@@ -9,6 +10,8 @@ export default defineConfig({
   define: {
     __SOLIS_CORE_PACKAGE_NAME__: JSON.stringify(corePkg.name),
     __SOLIS_CORE_PACKAGE_VERSION__: JSON.stringify(corePkg.version),
+    __SOLIS_REACT_PACKAGE_NAME__: JSON.stringify(pkg.name),
+    __SOLIS_REACT_PACKAGE_VERSION__: JSON.stringify(pkg.version),
   },
   resolve: {
     alias: [

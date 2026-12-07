@@ -47,6 +47,17 @@ test("the host handshake identifies the installed SDK package and nonsecret cont
   });
 });
 
+test("a first-party SDK booting the client reports itself in the handshake", async () => {
+  const onHandshake = vi.fn();
+  frame = installFakeFrame({ origin: APP_ORIGIN, onHandshake });
+  const sdk = {
+    packageName: "@prismatic-io/solis-react",
+    packageVersion: "9.9.9",
+  };
+  client = await createClient({ prismaticUrl: APP_ORIGIN, sdk });
+  expect(onHandshake).toHaveBeenCalledExactlyOnceWith(sdk);
+});
+
 test("openVisibleFrame routes opaque messages only from its mounted iframe", async () => {
   frame = installFakeFrame({
     origin: APP_ORIGIN,
