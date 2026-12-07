@@ -288,8 +288,8 @@ picks one: deploy fails until the instance is linked to a credential. Org-activa
 connections are resolved by the platform and need nothing.
 
 `data.connections.data.instance` lists each such connection with the customer's
-credentials as `options` and the currently linked one as `selected` (`null` until
-linked). Link them on save, keyed as listed:
+credentials as `options`, the currently linked one's id as `selected` (`null` until
+linked) and that credential itself as `connection`. Link them on save, keyed as listed:
 
 ```tsx
 await configuration.actions.save.execute({
@@ -388,6 +388,19 @@ the user has saved settings, the same flag as the instance's `userConfiguration.
 `value` is `null` until then. Its `data.connections` lists
 the user-level connections each server function needs, and `useServerFunction` works
 on it too. The frame needs to announce the `userConfiguration` feature.
+
+`data.connections.data.user` lists the user-activated connections the configuration runs
+with, shaped like `instance` on a configuration: the user's own credentials as `options`,
+the linked one as `selected` and `connection`. Link them on save:
+
+```tsx
+const slack = data.connections.data.user?.find(({ key }) => key === "userLevel.slack");
+const linked = slack?.connection?.data.status === "ACTIVE";
+await userConfiguration.actions.save.execute({
+  value,
+  connections: [{ key: "userLevel.slack", id: chosenCredential.id }],
+});
+```
 
 ## Connections
 

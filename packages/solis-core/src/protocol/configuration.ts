@@ -231,7 +231,7 @@ export interface SaveUserConfigurationInput {
   value: unknown;
   /**
    * Which of the user's own credentials each user-activated connection runs with, keyed as
-   * {@link UserConfigurationTarget.readConnectionOptions} lists them. Omitted keys keep their
+   * {@link ConfigurationConnectionOptions.user} lists them. Omitted keys keep their
    * current link. Requires the frame feature `userConfiguration.connections`.
    */
   connections?: readonly ConfigurationConnectionSelection[];
@@ -300,8 +300,9 @@ export interface ConfigurationConnectionRequirement {
     createConnection: Permission<CreateConnectionPermissionReason>;
   };
   /**
-   * For an {@link ConfigurationConnectionOptions.instance} requirement, the id of the
-   * credential the instance is linked to, or `null` when none is. Absent elsewhere, and from
+   * For an {@link ConfigurationConnectionOptions.instance} or
+   * {@link ConfigurationConnectionOptions.user} requirement, the id of the credential it is
+   * linked to, or `null` when none is. Absent elsewhere, and from
    * frames without the `configuration.connections` feature.
    */
   selected?: string | null;
@@ -319,6 +320,12 @@ export interface ConfigurationConnectionOptions {
    * `configuration.connections` feature.
    */
   instance?: readonly ConfigurationConnectionRequirement[];
+  /**
+   * The user-activated connections the user's configuration runs with, each linked to one of
+   * the user's own credentials through {@link SaveUserConfigurationInput.connections}. Listed
+   * only by a user configuration, and absent from older frames.
+   */
+  user?: readonly ConfigurationConnectionRequirement[];
 }
 
 /** Owned by its configuration; each factory call has an independent lifetime. */

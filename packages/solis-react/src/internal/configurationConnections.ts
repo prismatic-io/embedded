@@ -76,6 +76,7 @@ interface LoadedConnections {
   init: readonly RequirementShape[];
   serverFunctions: Readonly<Record<string, readonly RequirementShape[]>>;
   instance?: readonly RequirementShape[];
+  user?: readonly RequirementShape[];
   entries: readonly ConnectionEntry[];
 }
 
@@ -132,6 +133,7 @@ const loadConfigurationConnections = async ({
       ...options.init,
       ...Object.values(options.serverFunctions).flat(),
       ...(options.instance ?? []),
+      ...(options.user ?? []),
     ];
     const arrivals = await Promise.allSettled(
       requirements
@@ -198,11 +200,13 @@ const loadConfigurationConnections = async ({
       ]),
     );
     const instance = options.instance?.map(shape);
+    const user = options.user?.map(shape);
     return {
       value: {
         init,
         serverFunctions,
         ...(instance ? { instance } : {}),
+        ...(user ? { user } : {}),
         entries,
       },
       release,
@@ -291,6 +295,7 @@ export const useConfigurationConnections = ({
         ...(loaded?.init ?? []),
         ...Object.values(loaded?.serverFunctions ?? {}).flat(),
         ...(loaded?.instance ?? []),
+        ...(loaded?.user ?? []),
       ].map((requirement) => [requirement.key, requirement]),
     );
     creators.source = {
@@ -347,7 +352,12 @@ export const useConfigurationConnections = ({
     }: RequirementShape): ConfigurationConnectionRequirement => ({
       key,
       label,
-      ...(selected === undefined ? {} : { selected }),
+      ...(selected === undefined
+        ? {}
+        : {
+            selected,
+            connection: (selected !== null && byId.get(selected)) || null,
+          }),
       options: ids.flatMap((id) => {
         const item = byId.get(id);
         return item ? [item] : [];
@@ -368,6 +378,7 @@ export const useConfigurationConnections = ({
         ]),
       ),
       ...(loaded.instance ? { instance: loaded.instance.map(resolve) } : {}),
+      ...(loaded.user ? { user: loaded.user.map(resolve) } : {}),
     };
   }, [loaded, items, creators, creatorsVersion]);
 
