@@ -509,7 +509,7 @@ test("connection choices list what init and each server function need, only from
         {
           key: "airtable",
           options: ["workspace"],
-          createBlockedBy: "NO_TEMPLATE",
+          createBlockedBy: "NOT_REUSABLE",
         },
       ],
       serverFunctions: {
@@ -517,7 +517,7 @@ test("connection choices list what init and each server function need, only from
           {
             key: "airtable",
             options: ["workspace"],
-            createBlockedBy: "NO_TEMPLATE",
+            createBlockedBy: "NOT_REUSABLE",
           },
         ],
       },

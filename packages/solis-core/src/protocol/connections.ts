@@ -97,8 +97,12 @@ export type ConnectionTemplateRef = ConnectionDefinitionRef;
 export type CreateConnectionPermissionReason =
   /** The user's role can't make connections for the customer. */
   | "ROLE_RESTRICTED"
-  /** The requirement isn't for a customer- or user-activated connection. */
-  | "NO_TEMPLATE";
+  /** An integration connection configured per instance, with no reusable connection to make credentials from. */
+  | "NOT_REUSABLE"
+  /** The organization supplies the credential. */
+  | "ORG_ACTIVATED"
+  /** The organization made the customer's credential for them. */
+  | "ORG_MANAGED";
 
 export interface ConnectionComponentSummary {
   key: string;

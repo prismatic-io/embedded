@@ -495,7 +495,7 @@ test("a requirement no customer-activated connection backs offers no new connect
   });
 
   expect(await app.readResource("connectionOptions", "acme")).toMatchObject({
-    data: { init: [{ key: "slack", createBlockedBy: "NO_TEMPLATE" }] },
+    data: { init: [{ key: "slack", createBlockedBy: "NOT_REUSABLE" }] },
   });
 });
 
