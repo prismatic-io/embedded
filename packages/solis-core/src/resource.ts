@@ -153,8 +153,13 @@ export interface ConfigurationConnectionRequirement {
       ConnectionError
     >;
   };
-  /** For an instance requirement, the linked credential's id, or `null` when none is. */
+  /** For an instance or user requirement, the linked credential's id, or `null` when none is. */
   selected?: string | null;
+  /**
+   * For an instance or user requirement, the linked credential among `options`, or `null`
+   * when none is; read its `data.status` to see whether it's connected.
+   */
+  connection?: ListItem<ConnectionResource> | null;
 }
 
 /** What init and each server function need, by caller. */
@@ -169,6 +174,12 @@ export interface ConfigurationConnections {
    * frames without the `configuration.connections` feature.
    */
   instance?: readonly ConfigurationConnectionRequirement[];
+  /**
+   * The user-activated connections a user configuration runs with, each with the user's
+   * linked credential as `selected`; link them through `save({ value, connections })`.
+   * Absent from older frames.
+   */
+  user?: readonly ConfigurationConnectionRequirement[];
 }
 
 /** Loads in the background once its configuration has loaded, never holding it up. */

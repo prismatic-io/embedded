@@ -90,6 +90,7 @@ const FAKE_FEATURES: FeatureName[] = [
   "configuration",
   "userConfiguration",
   "userConfiguration.remove",
+  "userConfiguration.connections",
   "instances.updateDetails",
   "instances.upgrade",
   "configuration.connections",
@@ -295,6 +296,8 @@ export interface FakeConnectionRequirements {
   /** Customer-activated connections the instance runs with; a save links each, and deploy
    * fails while any is unlinked, as the platform's does. */
   instance?: readonly FakeConnectionRequirement[];
+  /** User-activated connections a user configuration runs with; a save links each. */
+  user?: readonly FakeConnectionRequirement[];
 }
 
 export interface FakeConfigurationSeed {
@@ -404,6 +407,8 @@ export interface UserConfigurationRecord {
   configurationId: string | null;
   value: unknown;
   active: boolean;
+  /** The user's own credential each user-activated connection is linked to, by key. */
+  connections?: Readonly<Record<string, string>>;
 }
 
 export const fakeUserConfigurationRecord = ({
@@ -1213,8 +1218,11 @@ const offeredConnections = (
   principal: string,
   assertLive: AssertLive,
   requirements: FakeConnectionRequirements | undefined,
-  /** The instance's links; instance requirements are listed only when given. */
-  links?: Readonly<Record<string, string>>,
+  /** The configuration's links; its own list's requirements are listed only when given. */
+  linked?: {
+    list: "instance" | "user";
+    links: Readonly<Record<string, string>>;
+  },
 ): ConfigurationConnectionOptions => {
   const role = roleOf(stores, principal);
   const canCreate =
@@ -1249,12 +1257,14 @@ const offeredConnections = (
         ([key, needed]) => [key, needed.map(toRequirement)],
       ),
     ),
-    ...(links
+    ...(linked
       ? {
-          instance: (requirements?.instance ?? []).map((requirement) => ({
-            ...toRequirement(requirement),
-            selected: links[requirement.key] ?? null,
-          })),
+          [linked.list]: (requirements?.[linked.list] ?? []).map(
+            (requirement) => ({
+              ...toRequirement(requirement),
+              selected: linked.links[requirement.key] ?? null,
+            }),
+          ),
         }
       : {}),
   };
@@ -1371,7 +1381,7 @@ class FakeConfiguration extends RpcTarget implements ConfigurationTarget {
       this.principal,
       this.assertLive,
       requirements,
-      this.#record().connections ?? {},
+      { list: "instance", links: this.#record().connections ?? {} },
     );
   }
 
@@ -1971,6 +1981,12 @@ class FakeUserConfiguration
           record.configurationId ?? this.stores.nextId("user-json"),
         value: seed.normalize ? seed.normalize(input.value) : input.value,
         active: creating ? true : record.active,
+        connections: {
+          ...record.connections,
+          ...Object.fromEntries(
+            (input.connections ?? []).map(({ key, id }) => [key, id]),
+          ),
+        },
       });
       this.#publish();
       return { status: "success", data: undefined };
@@ -2010,6 +2026,7 @@ class FakeUserConfiguration
       this.records.get(this.recordId)?.principal ?? "",
       this.assertLive,
       requirements,
+      { list: "user", links: this.#record().connections ?? {} },
     );
   }
 

@@ -76,8 +76,15 @@ export const useUserConfiguration = (
         guardRemove: requireRemove,
         guardSaveConnections: requireSaveConnections,
         instanceId: instanceId ?? "",
+        onSaved: () => {
+          if (!instanceId) return;
+          // A save can link the user's credentials, which the connection choices select.
+          cache.refetchPrefix(
+            `${token}:${keys.configurationConnections(keys.userConfiguration(instanceId))}`,
+          );
+        },
       }),
-    [instanceId, guard, requireRemove, requireSaveConnections],
+    [instanceId, guard, requireRemove, requireSaveConnections, cache, token],
   );
   const read = useRead<LoadedUserConfiguration>(
     useMemo(() => (key && ready ? { key, load } : null), [key, ready, load]),
