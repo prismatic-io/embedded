@@ -55,6 +55,7 @@ export const useUserConfiguration = (
   const requireInstances = useFeature("instances");
   const requireUserConfiguration = useFeature("userConfiguration");
   const requireRemove = useFeature("userConfiguration.remove");
+  const requireSaveConnections = useFeature("userConfiguration.connections");
   const guard = useCallback(() => {
     if (!isReady())
       throw Object.assign(
@@ -73,9 +74,10 @@ export const useUserConfiguration = (
         api,
         guard,
         guardRemove: requireRemove,
+        guardSaveConnections: requireSaveConnections,
         instanceId: instanceId ?? "",
       }),
-    [instanceId, guard, requireRemove],
+    [instanceId, guard, requireRemove, requireSaveConnections],
   );
   const read = useRead<LoadedUserConfiguration>(
     useMemo(() => (key && ready ? { key, load } : null), [key, ready, load]),

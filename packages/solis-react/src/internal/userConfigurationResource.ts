@@ -34,11 +34,13 @@ export const loadUserConfigurationResource = async ({
   api,
   guard,
   guardRemove,
+  guardSaveConnections,
   instanceId,
 }: {
   api: AuthedHandle;
   guard: Guard;
   guardRemove: Guard;
+  guardSaveConnections: Guard;
   instanceId: string;
 }): Promise<OwnedValue<LoadedUserConfiguration>> => {
   guard();
@@ -93,6 +95,7 @@ export const loadUserConfigurationResource = async ({
     save = createAction({
       execute: (input: SaveUserConfigurationInput) => {
         guard();
+        if (input.connections !== undefined) guardSaveConnections();
         return target.save(input);
       },
     });
