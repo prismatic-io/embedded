@@ -38,6 +38,7 @@ export type FeatureName =
   | "instances.upgrade"
   | "userConfiguration.remove"
   | "configuration.connections"
+  | "userConfiguration.connections"
   | "host.openExternalUrl";
 
 export interface ServerInfo {

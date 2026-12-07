@@ -60,7 +60,10 @@ export interface ConnectionAuthorization {
   url: string;
 }
 
-/** A new credential for a customer-activated connection, made by the session's customer. */
+/**
+ * A new credential made from a requirement's template: the customer's own for a
+ * customer-activated connection, or the session user's own for a user-activated one.
+ */
 export interface CreateConnectionInput {
   /** {@link ConnectionTemplateRef.id} of the requirement it's for. */
   templateId: string;
@@ -70,7 +73,7 @@ export interface CreateConnectionInput {
   inputs?: Readonly<Record<string, string>>;
 }
 
-/** The customer-activated connection a requirement's new credentials are made from. */
+/** The customer- or user-activated connection a requirement's new credentials are made from. */
 export interface ConnectionTemplateRef {
   id: string;
   /** OAuth 2 grant name, or `null` for a connection that is not OAuth-based. */
@@ -80,7 +83,7 @@ export interface ConnectionTemplateRef {
 export type CreateConnectionPermissionReason =
   /** The user's role can't make connections for the customer. */
   | "ROLE_RESTRICTED"
-  /** The requirement isn't for a customer-activated connection. */
+  /** The requirement isn't for a customer- or user-activated connection. */
   | "NO_TEMPLATE";
 
 export interface ConnectionComponentSummary {

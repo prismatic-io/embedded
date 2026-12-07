@@ -228,6 +228,12 @@ export interface SaveConfigurationInput {
 
 export interface SaveUserConfigurationInput {
   value: unknown;
+  /**
+   * Which of the user's own credentials each user-activated connection runs with, keyed as
+   * {@link UserConfigurationTarget.readConnectionOptions} lists them. Omitted keys keep their
+   * current link. Requires the frame feature `userConfiguration.connections`.
+   */
+  connections?: readonly ConfigurationConnectionSelection[];
 }
 
 /** Persisted configuration for the authenticated user on an existing instance. */
