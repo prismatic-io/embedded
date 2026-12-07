@@ -7,7 +7,7 @@
 
 import type {
   ConfigurationConnectionOptions,
-  ConnectionTemplateRef,
+  ConnectionDefinitionRef,
   Permission,
   ConfigurationConnectionRequirement as WireRequirement,
   ConnectionState,
@@ -33,6 +33,7 @@ import {
 } from "../domain/useConnections.js";
 import {
   useResourceCache,
+  useServerFeatures,
   useSessionState,
   useSessionToken,
 } from "../PrismaticProvider.js";
@@ -66,7 +67,7 @@ interface RequirementShape {
   key: string;
   label: string;
   ids: readonly string[];
-  template: ConnectionTemplateRef | null;
+  definition: ConnectionDefinitionRef | null;
   permission: Permission<CreateConnectionPermissionReason>;
   selected?: string | null;
 }
@@ -177,6 +178,7 @@ const loadConfigurationConnections = async ({
       key,
       label,
       options,
+      definition,
       template,
       permissions,
       selected,
@@ -184,7 +186,7 @@ const loadConfigurationConnections = async ({
       key,
       label,
       ids: options.map(() => settled[next++]?.value.state.id ?? ""),
-      template,
+      definition: definition === undefined ? template : definition,
       permission: permissions.createConnection,
       ...(selected === undefined ? {} : { selected }),
     });
@@ -236,6 +238,7 @@ export const useConfigurationConnections = ({
   const token = useSessionToken();
   const session = useSessionState();
   const ownership = useConnectionOwnership();
+  const { hasFeature } = useServerFeatures();
   const key =
     ownerKey && integrationId
       ? keys.configurationConnections(ownerKey, integrationId)
@@ -293,6 +296,7 @@ export const useConfigurationConnections = ({
     creators.source = {
       api,
       ownership,
+      takesDefinitionId: hasFeature("connections.definitions"),
       requirement: (requirementKey) => byKey.get(requirementKey),
       reload: () => {
         if (key) void cache.refetch(`${token}:${key}`).catch(() => {});

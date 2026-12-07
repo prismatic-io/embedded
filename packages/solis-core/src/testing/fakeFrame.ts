@@ -93,6 +93,7 @@ const FAKE_FEATURES: FeatureName[] = [
   "instances.updateDetails",
   "instances.upgrade",
   "configuration.connections",
+  "connections.definitions",
   "host.openExternalUrl",
 ];
 
@@ -431,6 +432,8 @@ export interface FakeStores {
   templates: ConnectionTemplate[];
   /** Customer-activated connections a credential can be made from, by id. */
   connectionTemplates?: Record<string, FakeConnectionTemplate>;
+  /** Models a frame from before `connections.definitions`: it reads only `templateId`. */
+  withoutDefinitions?: boolean;
   /** The consent URL `authorize()` answers for a connection. */
   authorizeUrl?: (id: string) => string;
   /** How often an authorization in flight is re-read. */
@@ -1067,14 +1070,19 @@ class FakeConnectionsApi extends RpcTarget implements ConnectionsApi {
     return this.#stub(id);
   }
 
-  /** Mirrors the frame: only a customer admin may make one, from a known template. */
+  /** Mirrors the frame: only a customer admin may make one, from a known definition. */
   async create({
-    templateId,
+    definitionId: requestedDefinitionId,
+    templateId: requestedTemplateId,
     label,
   }: CreateConnectionInput): Promise<
     Result<Connection, ConnectionOperationError>
   > {
     this.#assertLive();
+    const templateId =
+      (this.#stores.withoutDefinitions ? undefined : requestedDefinitionId) ??
+      requestedTemplateId ??
+      "";
     const role = roleOf(this.#stores, this.#principal);
     if (role.isCustomerMarketplaceUser || !role.isCustomerMarketplaceAdmin)
       return {
@@ -1223,6 +1231,7 @@ const offeredConnections = (
         stores.connections.publish(id);
         return new FakeConnection(id, stores, principal, watch, assertLive);
       }),
+      ...(stores.withoutDefinitions ? {} : { definition: template ?? null }),
       template: template ?? null,
       permissions: {
         createConnection: !template
@@ -2748,6 +2757,9 @@ export const installFakeFrame = (options: FakeFrameOptions = {}): FakeFrame => {
     userConfigurationRecords: userRecords,
     templates,
     connectionTemplates,
+    withoutDefinitions:
+      options.features !== undefined &&
+      !options.features.includes("connections.definitions"),
     authorizeUrl,
     connectionPollMs,
     connectionOwners,

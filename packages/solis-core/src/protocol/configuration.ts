@@ -1,6 +1,7 @@
 import type { ProtocolMismatchCode, SessionRevokedCode } from "./api.js";
 import type {
   Connection,
+  ConnectionDefinitionRef,
   ConnectionTemplateRef,
   CreateConnectionPermissionReason,
 } from "./connections.js";
@@ -288,7 +289,12 @@ export interface ConfigurationConnectionRequirement {
   key: string;
   label: string;
   options: readonly Connection[];
-  /** What a new credential for it is made from; `null` when it isn't customer-activated. */
+  /**
+   * What a new credential for it is made from; `null` when one can't be made here. Absent
+   * from frames without the `connections.definitions` feature, which send only `template`.
+   */
+  definition?: ConnectionDefinitionRef | null;
+  /** @deprecated Read {@link ConfigurationConnectionRequirement.definition}. */
   template: ConnectionTemplateRef | null;
   permissions: {
     createConnection: Permission<CreateConnectionPermissionReason>;

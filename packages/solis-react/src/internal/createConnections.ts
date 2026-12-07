@@ -5,8 +5,8 @@
  */
 
 import type {
+  ConnectionDefinitionRef,
   ConnectionState,
-  ConnectionTemplateRef,
   Permission,
   Result,
 } from "@prismatic-io/solis-core/protocol";
@@ -35,7 +35,7 @@ import {
 import { settle } from "./settle.js";
 
 interface CreatableRequirement {
-  template: ConnectionTemplateRef | null;
+  definition: ConnectionDefinitionRef | null;
   permission: Permission<CreateConnectionPermissionReason>;
 }
 
@@ -43,6 +43,8 @@ interface CreatableRequirement {
 interface CreateConnectionSource {
   api: AuthedHandle | null;
   ownership: ConnectionOwnership;
+  /** Whether the frame takes `definitionId`; older frames take only `templateId`. */
+  takesDefinitionId: boolean;
   requirement: (key: string) => CreatableRequirement | undefined;
   /** Reloads the choices, so the new connection joins its requirement's options. */
   reload: () => void;
@@ -111,12 +113,13 @@ export class CreateConnectionActions {
           `No connection requirement ${key}.`,
         ),
       };
-    const { api, ownership, reload } = source;
+    const { api, ownership, takesDefinitionId, reload } = source;
     ownership.guard();
     ownership.guardConnect();
-    const { template, permission } = requirement;
-    if (!permission.allowed || !template) return forbidden("made", permission);
-    const grant = template.oauth2Type?.toLowerCase();
+    const { definition, permission } = requirement;
+    if (!permission.allowed || !definition)
+      return forbidden("made", permission);
+    const grant = definition.oauth2Type?.toLowerCase();
     const authorizes = grant !== undefined && grant !== "client_credentials";
     const consent = authorizes ? openConsentWindow(ownership.host()) : null;
     if (authorizes && !consent) return popupBlocked();
@@ -124,7 +127,9 @@ export class CreateConnectionActions {
     let created: Result<ConnectionStub, ConnectionError> | undefined;
     try {
       created = (await api.connections.create({
-        templateId: template.id,
+        ...(takesDefinitionId
+          ? { definitionId: definition.id }
+          : { templateId: definition.id }),
         ...(input.label !== undefined ? { label: input.label } : {}),
         ...(input.inputs !== undefined ? { inputs: input.inputs } : {}),
       })) as unknown as Result<ConnectionStub, ConnectionError>;
