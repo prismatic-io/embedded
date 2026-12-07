@@ -63,6 +63,11 @@ export interface CreateClientOptions {
   clientMeta?: Readonly<Record<string, string | number | boolean | null>>;
   /** Receives every wire event, including the boot's own `serverInfo()`. */
   telemetry?: RpcEventListener;
+  /**
+   * The first-party SDK booting the client, reported to the frame in place of solis-core.
+   * @internal
+   */
+  sdk?: { packageName: string; packageVersion: string };
 }
 
 /** The pending result of `authenticate()`, so a call on it is one round trip. */
@@ -198,6 +203,10 @@ export const createClient = async (
     host,
     clientMeta,
     telemetry: onEvent,
+    sdk = {
+      packageName: packageInfo.name,
+      packageVersion: packageInfo.version,
+    },
   } = options;
 
   let expectedOrigin: string;
@@ -231,8 +240,7 @@ export const createClient = async (
       type: PORT_EVENT,
       port: channel.port2,
       client: {
-        packageName: packageInfo.name,
-        packageVersion: packageInfo.version,
+        ...sdk,
         ...(clientMeta ? { meta: clientMeta } : {}),
       },
     },

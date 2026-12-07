@@ -1,5 +1,6 @@
 /** The `auth` prop: token-keyed, so an inline literal is not a reboot. */
 
+import packageInfo from "../package.json" with { type: "json" };
 import {
   type FakeFrame,
   fakeIntegrationState,
@@ -146,8 +147,10 @@ test("telemetry and clientMeta reach the client the provider boots", async () =>
   );
   await waitFor(() => expect(authenticated).toBe(true));
 
-  expect(onHandshake).toHaveBeenCalledWith(
-    expect.objectContaining({ meta: { surface: "hybrid" } }),
-  );
+  expect(onHandshake).toHaveBeenCalledWith({
+    packageName: packageInfo.name,
+    packageVersion: packageInfo.version,
+    meta: { surface: "hybrid" },
+  });
   expect(telemetry).toHaveBeenCalled();
 });

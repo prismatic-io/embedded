@@ -33,6 +33,14 @@ import {
 import { RESOURCE_IDLE_MS, ResourceCache } from "./internal/resourceCache.js";
 import { toError } from "./internal/toError.js";
 
+// Replaced at build time (tsdown and vitest `define`) with this package's own name and version.
+declare const __SOLIS_REACT_PACKAGE_NAME__: string;
+declare const __SOLIS_REACT_PACKAGE_VERSION__: string;
+const SDK = {
+  packageName: __SOLIS_REACT_PACKAGE_NAME__,
+  packageVersion: __SOLIS_REACT_PACKAGE_VERSION__,
+};
+
 export type SessionState =
   | { status: "connecting"; client: null; api: null; error: null }
   | { status: "ready"; client: Client; api: AuthedHandle | null; error: null }
@@ -193,6 +201,7 @@ export const PrismaticProvider = (props: PrismaticProviderProps) => {
           timeoutMs,
           host,
           clientMeta: clientMetaRef.current,
+          sdk: SDK,
           ...(telemetryRef.current
             ? { telemetry: (event) => telemetryRef.current?.(event) }
             : {}),
