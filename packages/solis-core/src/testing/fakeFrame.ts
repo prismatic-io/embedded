@@ -1235,7 +1235,7 @@ const offeredConnections = (
       template: template ?? null,
       permissions: {
         createConnection: !template
-          ? { allowed: false, reason: "NO_TEMPLATE" }
+          ? { allowed: false, reason: "NOT_REUSABLE" }
           : canCreate
             ? { allowed: true, reason: null }
             : { allowed: false, reason: "ROLE_RESTRICTED" },
