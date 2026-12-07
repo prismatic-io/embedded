@@ -39,6 +39,7 @@ export type FeatureName =
   | "userConfiguration.remove"
   | "configuration.connections"
   | "userConfiguration.connections"
+  | "connections.definitions"
   | "host.openExternalUrl";
 
 export interface ServerInfo {

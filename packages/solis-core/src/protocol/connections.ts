@@ -65,20 +65,34 @@ export interface ConnectionAuthorization {
  * customer-activated connection, or the session user's own for a user-activated one.
  */
 export interface CreateConnectionInput {
-  /** {@link ConnectionTemplateRef.id} of the requirement it's for. */
-  templateId: string;
+  /**
+   * {@link ConnectionDefinitionRef.id} of the requirement it's for. Needs the
+   * `connections.definitions` feature; without it, send `templateId`.
+   */
+  definitionId?: string;
+  /** @deprecated Send {@link CreateConnectionInput.definitionId}; every frame still takes it. */
+  templateId?: string;
   /** The name the customer gives it. */
   label?: string;
   /** Input values by name, beside the ones the template supplies. */
   inputs?: Readonly<Record<string, string>>;
 }
 
-/** The customer- or user-activated connection a requirement's new credentials are made from. */
-export interface ConnectionTemplateRef {
+/**
+ * The customer- or user-activated connection a requirement's new credentials are made from:
+ * the {@link ConnectionState.definition} each of them shares.
+ */
+export interface ConnectionDefinitionRef {
   id: string;
   /** OAuth 2 grant name, or `null` for a connection that is not OAuth-based. */
   oauth2Type: string | null;
 }
+
+/**
+ * Not a {@link ConnectionTemplate}, despite the name.
+ * @deprecated Use {@link ConnectionDefinitionRef}.
+ */
+export type ConnectionTemplateRef = ConnectionDefinitionRef;
 
 export type CreateConnectionPermissionReason =
   /** The user's role can't make connections for the customer. */

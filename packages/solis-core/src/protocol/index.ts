@@ -72,6 +72,7 @@ export type {
   ConnectionStatus,
   ConnectionsApi,
   ConnectionTemplate,
+  ConnectionDefinitionRef,
   ConnectionTemplateRef,
   ConnectionTypeSummary,
   CreateConnectionInput,

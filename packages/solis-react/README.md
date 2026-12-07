@@ -355,7 +355,7 @@ connections are never offered.
 A requirement backed by a customer-activated connection can make the customer a new
 credential in one click: `actions.createConnection.execute({ label? })`, gated on
 `permissions.createConnection` (`ROLE_RESTRICTED` for a marketplace user, `NO_TEMPLATE`
-for a requirement nothing customer-activated backs). For OAuth it opens the consent
+for a requirement nothing customer- or user-activated backs). For OAuth it opens the consent
 window from the click, so call it straight from the handler; a client-credentials
 connection connects as it's made, with no window. It resolves with the new connection
 once it's connected, the connection joins the requirement's `options`, and you select
