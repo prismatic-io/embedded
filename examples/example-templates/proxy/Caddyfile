@@ -1,0 +1,24 @@
+# One origin for the whole app, like production would have:
+#   /api/*   the Acme API (backend)
+#   /mock/*  the pretend third-party apps, Chatter and Pipeline CRM (backend)
+#   else     the React app (frontend)
+#
+# Prismatic's runners call /api and /mock from the cloud, so when you run
+# the tunnel profile, the tunnel points here too.
+
+:8080 {
+	handle /api/* {
+		# Flush right away so the AI assistant's reply streams.
+		reverse_proxy backend:4000 {
+			flush_interval -1
+		}
+	}
+
+	handle /mock/* {
+		reverse_proxy backend:4000
+	}
+
+	handle {
+		reverse_proxy frontend:80
+	}
+}

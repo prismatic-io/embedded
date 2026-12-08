@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+*.pem
+data/
+node_modules/
+dist/
+.spectral/
+*.tsbuildinfo

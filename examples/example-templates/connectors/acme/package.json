@@ -1,0 +1,27 @@
+{
+  "name": "acme-connector",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Acme custom connector for Prismatic: actions, data sources, and webhook triggers for Acme contacts and issues.",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "publish": "npm run build && prism components:publish",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "biome check .",
+    "format": "biome format --write ."
+  },
+  "dependencies": {
+    "@prismatic-io/spectral": "10.39.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.1",
+    "@types/node": "^24.19.1",
+    "tsdown": "0.23.7",
+    "typescript": "6.0.3",
+    "vitest": "4.1.9"
+  }
+}

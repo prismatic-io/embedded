@@ -1,0 +1,53 @@
+# Runs Acme at http://localhost:8080:
+#
+#   docker compose up --build
+#
+# Prismatic's runners call the Acme API and the pretend apps from the cloud
+# (connector actions, data sources, webhook subscriptions, OAuth token
+# exchange), so those features need a public URL. Add a Cloudflare quick
+# tunnel with:
+#
+#   docker compose --profile tunnel up --build
+#
+# then find the https://<random>.trycloudflare.com URL in the tunnel's logs
+# (docker compose logs tunnel), set PUBLIC_URL in .env to it, and restart the
+# backend (docker compose up -d backend). Quick tunnel URLs change on every
+# start.
+
+services:
+  proxy:
+    image: caddy:2-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - backend
+      - frontend
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/acme.db
+      PORT: "4000"
+      PRISMATIC_SIGNING_KEY_PATH: /run/secrets/prismatic-signing-key.pem
+    volumes:
+      - acme-data:/data
+      # The embedding signing key. If you set PRISMATIC_SIGNING_KEY in .env
+      # instead, it takes precedence and this file isn't read (but it must
+      # exist: create an empty one, or remove this line).
+      - ./prismatic-private-key.pem:/run/secrets/prismatic-signing-key.pem:ro
+
+  frontend:
+    build: ./frontend
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    command: tunnel --no-autoupdate --url http://proxy:8080
+    depends_on:
+      - proxy
+
+volumes:
+  acme-data:

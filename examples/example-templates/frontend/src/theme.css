@@ -1,0 +1,92 @@
+/*
+ * Acme's look, in one place.
+ *
+ * The brand variables at the top are the ones to change: the primary color,
+ * the corner radius, and the font. Every shadcn/ui token below reads them, in
+ * light and dark mode. `VITE_BRAND_PRIMARY` (see src/brand.ts) overrides
+ * --brand-primary at runtime without editing this file.
+ */
+
+:root {
+  --brand-primary: oklch(0.55 0.2 268);
+  --brand-radius: 0.625rem;
+  --brand-font: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --brand-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+:root {
+  --radius: var(--brand-radius);
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.17 0.01 270);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+
+  --primary: var(--brand-primary);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.965 0.004 270);
+  --secondary-foreground: oklch(0.25 0.01 270);
+  --muted: oklch(0.965 0.004 270);
+  --muted-foreground: oklch(0.52 0.015 270);
+  --accent: color-mix(in oklch, var(--brand-primary) 8%, white);
+  --accent-foreground: oklch(0.25 0.01 270);
+  --destructive: oklch(0.577 0.245 27.325);
+
+  --border: oklch(0.92 0.005 270);
+  --input: oklch(0.9 0.006 270);
+  --ring: color-mix(in oklch, var(--brand-primary) 60%, white);
+
+  --chart-1: var(--brand-primary);
+  --chart-2: oklch(0.65 0.15 160);
+  --chart-3: oklch(0.72 0.15 75);
+  --chart-4: oklch(0.6 0.2 20);
+  --chart-5: oklch(0.6 0.12 230);
+
+  --sidebar: oklch(0.985 0.002 270);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.006 270);
+  --sidebar-accent-foreground: oklch(0.2 0.01 270);
+  --sidebar-border: oklch(0.92 0.005 270);
+  --sidebar-ring: var(--ring);
+}
+
+.dark {
+  --background: oklch(0.155 0.008 270);
+  --foreground: oklch(0.97 0.003 270);
+  --card: oklch(0.195 0.009 270);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.205 0.009 270);
+  --popover-foreground: var(--foreground);
+
+  /* Lift the brand color a little so it reads on a dark background. */
+  --primary: color-mix(in oklch, var(--brand-primary) 82%, white);
+  --primary-foreground: oklch(0.15 0.01 270);
+
+  --secondary: oklch(0.25 0.01 270);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.01 270);
+  --muted-foreground: oklch(0.7 0.012 270);
+  --accent: color-mix(in oklch, var(--brand-primary) 16%, oklch(0.2 0.01 270));
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.704 0.191 22.216);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: color-mix(in oklch, var(--brand-primary) 70%, black);
+
+  --chart-1: color-mix(in oklch, var(--brand-primary) 82%, white);
+
+  --sidebar: oklch(0.175 0.009 270);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.25 0.01 270);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: var(--ring);
+}

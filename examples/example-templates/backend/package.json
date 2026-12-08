@@ -1,0 +1,36 @@
+{
+  "name": "acme-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Acme example app API: auth, contacts, issues, webhooks, Prismatic token, AI chat.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --env-file=../.env --watch --disable-warning=ExperimentalWarning src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --disable-warning=ExperimentalWarning dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-force-exit --disable-warning=ExperimentalWarning \"test/**/*.test.ts\"",
+    "check": "biome check",
+    "format": "biome check --write",
+    "setup:prismatic": "node --env-file=../.env --disable-warning=ExperimentalWarning scripts/setup-prismatic.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.115",
+    "@ai-sdk/mcp": "^2.0.110",
+    "@ai-sdk/openai": "^4.0.130",
+    "@hono/node-server": "^2.1.11",
+    "ai": "^7.1.1",
+    "hono": "^5.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.5",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
