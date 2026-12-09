@@ -7,7 +7,7 @@
     },
     "packages/embedded": {
       "name": "@prismatic-io/embedded",
-      "version": "4.14.1",
+      "version": "4.15.0",
       "bin": {
         "generate-types": "bin/generate-types.js",
       },
