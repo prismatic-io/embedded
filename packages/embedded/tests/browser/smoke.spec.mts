@@ -38,7 +38,10 @@ const captureErrors = (page: Page): string[] => {
 const assertMarketplaceRendered = async (page: Page): Promise<void> => {
   const iframe = page.locator("#pio__iframe");
   await expect(iframe).toHaveCount(1, { timeout: 5_000 });
-  await expect(iframe).toHaveAttribute("src", /\/integration-marketplace\//);
+  await expect(iframe).toHaveAttribute(
+    "src",
+    /^http:\/\/127\.0\.0\.1:\d+\/embed\/integration-marketplace\/\?/,
+  );
   await expect(page.locator(".pio__overlay--is_visible")).toBeVisible();
 };
 
