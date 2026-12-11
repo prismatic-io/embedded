@@ -10,6 +10,7 @@ import {
   EMBEDDED_OVERLAY_VISIBLE_CLASS,
   EMBEDDED_POPOVER_CLASS,
   EMBEDDED_POPOVER_CLOSE_CLASS,
+  embedUrl,
 } from "../utils/iframe";
 import { closePopover } from "../utils/popover";
 
@@ -139,7 +140,7 @@ export const init = (optionsBase?: InitProps) => {
       "beforeend",
       `<iframe
         id="${EMBEDDED_IFRAME_PRELOAD_ID}"
-        src="${state.prismaticUrl}/embedded"
+        src="${embedUrl(state.prismaticUrl, "preload/")}"
         style="visibility: hidden; display: none;"
         height="0"
         width="0"
