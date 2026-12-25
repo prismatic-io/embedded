@@ -5,19 +5,19 @@
     "": {
       "name": "angular-app",
       "dependencies": {
-        "@angular/common": "^22.3.2",
-        "@angular/compiler": "^22.3.2",
-        "@angular/core": "^22.3.2",
-        "@angular/platform-browser": "^22.3.2",
-        "@angular/router": "^22.3.2",
-        "@prismatic-io/embedded": "^4.14.1",
-        "@prismatic-io/solis-core": "^0.1.0",
+        "@angular/common": "^22.3.3",
+        "@angular/compiler": "^22.3.3",
+        "@angular/core": "^22.3.3",
+        "@angular/platform-browser": "^22.3.3",
+        "@angular/router": "^22.3.3",
+        "@prismatic-io/embedded": "^4.15.0",
+        "@prismatic-io/solis-core": "^0.2.1",
         "rxjs": "^7.8.2",
       },
       "devDependencies": {
-        "@angular/build": "^22.3.0",
-        "@angular/cli": "^22.3.0",
-        "@angular/compiler-cli": "^22.3.2",
+        "@angular/build": "^22.3.1",
+        "@angular/cli": "^22.3.1",
+        "@angular/compiler-cli": "^22.3.3",
         "@types/jsonwebtoken": "^9.0.10",
         "jsonwebtoken": "^9.0.3",
         "prettier": "^3",
@@ -28,27 +28,27 @@
   "packages": {
     "@ampproject/remapping": ["@ampproject/remapping@2.3.0", "", { "dependencies": { "@jridgewell/gen-mapping": "^0.3.5", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-30iZtAPgz+LTIYoeivqYo853f02jBYSd5uGnGpkFV0M3xOt9aN73erkgYAmZU43x4VfqcnLxW9Kpg3R5LC4YYw=="],
 
-    "@angular-devkit/architect": ["@angular-devkit/architect@0.2203.0", "", { "dependencies": { "@angular-devkit/core": "22.3.0", "rxjs": "7.8.2" }, "bin": { "architect": "bin/cli.js" } }, "sha512-pnLupy97/gcfxjSanEDSmK6W+SUlGxdpehbR/kl6PWsHyIOQI9gDwMDNv79jHw1JRyF0QGd+oYrg55l16BKDuw=="],
+    "@angular-devkit/architect": ["@angular-devkit/architect@0.2203.1", "", { "dependencies": { "@angular-devkit/core": "22.3.1", "rxjs": "7.8.2" }, "bin": { "architect": "bin/cli.js" } }, "sha512-UJKHGhVD8e87Vyw/aJm4G0w4oaYvYtcLMIAMRuxBVNTueIDC0KepFytfNEEeg9bOtj6HKNNM4ea80fgGOqe0Jw=="],
 
-    "@angular-devkit/core": ["@angular-devkit/core@22.3.0", "", { "dependencies": { "ajv": "8.20.0", "ajv-formats": "3.0.1", "jsonc-parser": "3.3.1", "picomatch": "4.0.7", "rxjs": "7.8.2", "source-map": "0.8.0" }, "peerDependencies": { "chokidar": "^6.0.0" }, "optionalPeers": ["chokidar"] }, "sha512-6/qXIYkzxO7KXxSD6FSuD8rfCKsMvXPhB9hpWFTtLvacuFtyWMazqnEqUZuFz2oK1qanvcvNkmbZO+6WVzqLJA=="],
+    "@angular-devkit/core": ["@angular-devkit/core@22.3.1", "", { "dependencies": { "ajv": "8.20.0", "ajv-formats": "3.0.1", "jsonc-parser": "3.3.1", "picomatch": "4.0.7", "rxjs": "7.8.2", "source-map": "0.8.0" }, "peerDependencies": { "chokidar": "^6.0.0" }, "optionalPeers": ["chokidar"] }, "sha512-nbXhCVqFN2JP7tcnZVLHIK9g3/Li6URCmegTzwO7TgW9IzMq9afH2zqOQ2fZDRH4eBr5VVgI+SxlmTOCKz0QFA=="],
 
-    "@angular-devkit/schematics": ["@angular-devkit/schematics@22.3.0", "", { "dependencies": { "@angular-devkit/core": "22.3.0", "jsonc-parser": "3.3.1", "magic-string": "1.4.5", "ora": "10.0.0", "rxjs": "7.8.2" } }, "sha512-+g8v7Kh6GMirUslVz1cumWkVMJ22Zr0Id1SkE6DOK3fsvqi8WeyTXe+Lh/m365lrBsPjBES+FAjjroZFvpmz+A=="],
+    "@angular-devkit/schematics": ["@angular-devkit/schematics@22.3.1", "", { "dependencies": { "@angular-devkit/core": "22.3.1", "jsonc-parser": "3.3.1", "magic-string": "1.4.5", "ora": "10.0.0", "rxjs": "7.8.2" } }, "sha512-9v05yHYpYJirxkDi82CLQztRj7OxX6iiUoisAtQaec0ROGlgMJJb6Wr7WcVH87MCAqIGEdDJQyF6DmwAjbgAIw=="],
 
-    "@angular/build": ["@angular/build@22.3.0", "", { "dependencies": { "@ampproject/remapping": "2.3.0", "@angular-devkit/architect": "0.2203.0", "@babel/core": "8.1.0", "@inquirer/confirm": "6.4.0", "@parcel/watcher": "2.6.0", "@vitejs/plugin-basic-ssl": "2.3.0", "beasties": "0.5.5", "browserslist": "^4.26.0", "chokidar": "6.0.0", "esbuild": "0.28.2", "https-proxy-agent": "9.1.0", "jsonc-parser": "3.3.1", "listr2": "11.4.1", "magic-string": "1.4.5", "mrmime": "2.0.1", "oxc-parser": "0.158.0", "parse5-html-rewriting-stream": "8.1.1", "picomatch": "4.0.7", "piscina": "5.3.2", "rolldown": "1.3.1", "rolldown-plugin-dts": "0.30.1", "sass": "1.108.2", "sass-embedded": "1.108.2", "semver": "7.8.6", "source-map-support": "0.5.21", "tinyglobby": "0.2.17", "vite": "8.3.8", "xxhash-wasm": "1.1.0" }, "optionalDependencies": { "@oxc-parser/binding-wasm32-wasi": "0.158.0", "lmdb": "3.5.9" }, "peerDependencies": { "@angular/compiler": "^22.0.0", "@angular/compiler-cli": "^22.0.0", "@angular/core": "^22.0.0", "@angular/localize": "^22.0.0", "@angular/platform-browser": "^22.0.0", "@angular/platform-server": "^22.0.0", "@angular/service-worker": "^22.0.0", "@angular/ssr": "^22.3.0", "istanbul-lib-instrument": "^6.0.0", "karma": "^6.4.0", "less": "^4.2.0", "ng-packagr": "^22.0.0", "postcss": "^8.4.0", "rollup": "^4.0.0", "tailwindcss": "^2.0.0 || ^3.0.0 || ^4.0.0", "tslib": "^2.3.0", "typescript": ">=6.0 <6.1", "vitest": "^4.0.8 || ^5.0.0" }, "optionalPeers": ["@angular/core", "@angular/localize", "@angular/platform-browser", "@angular/platform-server", "@angular/service-worker", "@angular/ssr", "istanbul-lib-instrument", "karma", "less", "ng-packagr", "postcss", "rollup", "tailwindcss", "vitest"] }, "sha512-bK0mE3prKvEu6UOAJOI9U8QYSZ2aS3CejAd60K+IjxrVPeCLKUz14BuTsWgL3ETW7wXnj+X/GrRAcGmpPR/YdA=="],
+    "@angular/build": ["@angular/build@22.3.1", "", { "dependencies": { "@ampproject/remapping": "2.3.0", "@angular-devkit/architect": "0.2203.1", "@babel/core": "8.1.0", "@inquirer/confirm": "6.4.0", "@parcel/watcher": "2.6.0", "@vitejs/plugin-basic-ssl": "2.3.0", "beasties": "0.5.5", "browserslist": "^4.26.0", "chokidar": "6.0.0", "esbuild": "0.28.2", "https-proxy-agent": "9.1.0", "jsonc-parser": "3.3.1", "listr2": "11.4.1", "magic-string": "1.4.5", "mrmime": "2.0.1", "oxc-parser": "0.158.0", "parse5-html-rewriting-stream": "8.1.1", "picomatch": "4.0.7", "piscina": "5.3.2", "rolldown": "1.3.1", "rolldown-plugin-dts": "0.30.1", "sass": "1.108.2", "sass-embedded": "1.108.2", "semver": "7.8.6", "source-map-support": "0.5.21", "tinyglobby": "0.2.17", "vite": "8.3.8", "xxhash-wasm": "1.1.0" }, "optionalDependencies": { "@oxc-parser/binding-wasm32-wasi": "0.158.0", "lmdb": "3.5.9" }, "peerDependencies": { "@angular/compiler": "^22.0.0", "@angular/compiler-cli": "^22.0.0", "@angular/core": "^22.0.0", "@angular/localize": "^22.0.0", "@angular/platform-browser": "^22.0.0", "@angular/platform-server": "^22.0.0", "@angular/service-worker": "^22.0.0", "@angular/ssr": "^22.3.1", "istanbul-lib-instrument": "^6.0.0", "karma": "^6.4.0", "less": "^4.2.0", "ng-packagr": "^22.0.0", "postcss": "^8.4.0", "rollup": "^4.0.0", "tailwindcss": "^2.0.0 || ^3.0.0 || ^4.0.0", "tslib": "^2.3.0", "typescript": ">=6.0 <6.1", "vitest": "^4.0.8 || ^5.0.0" }, "optionalPeers": ["@angular/core", "@angular/localize", "@angular/platform-browser", "@angular/platform-server", "@angular/service-worker", "@angular/ssr", "istanbul-lib-instrument", "karma", "less", "ng-packagr", "postcss", "rollup", "tailwindcss", "vitest"] }, "sha512-RRLnTil++4bPt6NXZhyJAkcaRJbJQ79Rp08jBJkVTQXT3UiG/eGiPAOF04j+hUh2wOsy/Quj9B3DKzFWRCl/yA=="],
 
-    "@angular/cli": ["@angular/cli@22.3.0", "", { "dependencies": { "@angular-devkit/architect": "0.2203.0", "@angular-devkit/core": "22.3.0", "@angular-devkit/schematics": "22.3.0", "@inquirer/prompts": "8.8.0", "@listr2/prompt-adapter-inquirer": "4.3.4", "@modelcontextprotocol/server": "2.4.0", "@schematics/angular": "22.3.0", "jsonc-parser": "3.3.1", "listr2": "11.4.1", "npm-package-arg": "14.0.0", "parse5-html-rewriting-stream": "8.1.1", "semver": "7.8.6", "yargs": "18.2.0", "zod": "4.6.7" }, "bin": { "ng": "bin/ng.js" } }, "sha512-3nKo+5JvcMTJTI472WGV66x+rAgU5pTdbjJYgGT8CWi+7QCwhu5DCqNP8aWpfW4PcJeaRVul+P9yyLZfynT/ag=="],
+    "@angular/cli": ["@angular/cli@22.3.1", "", { "dependencies": { "@angular-devkit/architect": "0.2203.1", "@angular-devkit/core": "22.3.1", "@angular-devkit/schematics": "22.3.1", "@inquirer/prompts": "8.8.0", "@listr2/prompt-adapter-inquirer": "4.3.4", "@modelcontextprotocol/server": "2.4.0", "@schematics/angular": "22.3.1", "jsonc-parser": "3.3.1", "listr2": "11.4.1", "npm-package-arg": "14.0.0", "parse5-html-rewriting-stream": "8.1.1", "semver": "7.8.6", "yargs": "18.2.0", "zod": "4.6.7" }, "bin": { "ng": "bin/ng.js" } }, "sha512-0mNxfP20K/tLJOOoL54dVczc1FTbK5fEct8LIDhNhZUGNs3S6vVPQa+7mFV/C4LZ0wBmuPYNyX2joHbEzGrd2Q=="],
 
-    "@angular/common": ["@angular/common@22.3.2", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/core": "22.3.2", "rxjs": "^6.5.3 || ^7.4.0" } }, "sha512-a0HEimiQT3LjgwVlOO9ZJ1sanmhA4PARJGAZe4LgPgJKIt3asUg/Xlz5TiGwJCixPS5yXjeaGPr3OeLg6AMozA=="],
+    "@angular/common": ["@angular/common@22.3.3", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/core": "22.3.3", "rxjs": "^6.5.3 || ^7.4.0" } }, "sha512-MfxzPjvdgEt56hPJQyBHsBZeIF5v8stQTgpLptf000B/6mmt5LVI6R99d46qexEAmdaYCoIX7X4NMY+iZoNtlA=="],
 
-    "@angular/compiler": ["@angular/compiler@22.3.2", "", { "dependencies": { "tslib": "^2.3.0" } }, "sha512-MBg5jcztxulDc0rF49f+bxNXqNjP9ypEMAyrwkw5XprIWDM/RtU0UTmIHSIxvlkP+R7xoxkuiw4giU2Z6llUfw=="],
+    "@angular/compiler": ["@angular/compiler@22.3.3", "", { "dependencies": { "tslib": "^2.3.0" } }, "sha512-pCHuR0XN0wnB3v89LAip/Qvvjcec7XsqX2XadhmxhQhInNzRPrsN72HynciANWnANDBLcaQYPlLrhy/kioJ15A=="],
 
-    "@angular/compiler-cli": ["@angular/compiler-cli@22.3.2", "", { "dependencies": { "@babel/core": "8.1.0", "@jridgewell/sourcemap-codec": "^1.6.0", "chokidar": "^6.0.0", "convert-source-map": "^1.5.1", "reflect-metadata": "^0.2.0", "semver": "^7.0.0", "tslib": "^2.3.0", "yargs": "^18.0.0" }, "peerDependencies": { "@angular/compiler": "22.3.2", "typescript": ">=6.0 <6.1" }, "optionalPeers": ["typescript"], "bin": { "ngc": "bundles/src/bin/ngc.js", "ng-xi18n": "bundles/src/bin/ng_xi18n.js" } }, "sha512-8AYk8kf4McP1h/Agj+2sKwUEUEGpP9wl4zBVjgW6ac3HgiIZ3+9Xk30gBqdV58D1/Q+/z4bi/Jm8qx+/2Zvv2A=="],
+    "@angular/compiler-cli": ["@angular/compiler-cli@22.3.3", "", { "dependencies": { "@babel/core": "8.1.0", "@jridgewell/sourcemap-codec": "^1.6.0", "chokidar": "^6.0.0", "convert-source-map": "^1.5.1", "reflect-metadata": "^0.2.0", "semver": "^7.0.0", "tslib": "^2.3.0", "yargs": "^18.0.0" }, "peerDependencies": { "@angular/compiler": "22.3.3", "typescript": ">=6.0 <6.1" }, "optionalPeers": ["typescript"], "bin": { "ngc": "bundles/src/bin/ngc.js", "ng-xi18n": "bundles/src/bin/ng_xi18n.js" } }, "sha512-nPZavr03VG1vovF/FecCidIRgLLlu9BkD/4W2gwPwQ/Z+l7kXQaB50SeQICaDcFSOFbhgYT/eR47rmk9VlFu7w=="],
 
-    "@angular/core": ["@angular/core@22.3.2", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/compiler": "22.3.2", "rxjs": "^6.5.3 || ^7.4.0", "zone.js": "~0.15.0 || ~0.16.0" }, "optionalPeers": ["@angular/compiler", "zone.js"] }, "sha512-THyY+jSSkwvqp4DdA56RWwt3aHGMzEfe9cHeWELr7TKoFG2nQAaaXtD6t/eDiX/TQQpNmjZa/KZLOIUYbPH/iQ=="],
+    "@angular/core": ["@angular/core@22.3.3", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/compiler": "22.3.3", "rxjs": "^6.5.3 || ^7.4.0", "zone.js": "~0.15.0 || ~0.16.0" }, "optionalPeers": ["@angular/compiler", "zone.js"] }, "sha512-ZjYy8TiFYBS+yXAut9zFMYUj4s5G6Mv3RoWztG+D9Ls8eD/a8wQML+cNLghiHWXOfWRr4nBe/c+U4xRdttTFEw=="],
 
-    "@angular/platform-browser": ["@angular/platform-browser@22.3.2", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/animations": "22.3.2", "@angular/common": "22.3.2", "@angular/core": "22.3.2" }, "optionalPeers": ["@angular/animations"] }, "sha512-D4KlAq7PD9tkpyn5NgaIPzVVWNIZZH9hQuXMULxwCsB9XNhaF+0ciGHCvoqHZZA1vnXg84bPeIB3lo38Jnk7ng=="],
+    "@angular/platform-browser": ["@angular/platform-browser@22.3.3", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/animations": "22.3.3", "@angular/common": "22.3.3", "@angular/core": "22.3.3" }, "optionalPeers": ["@angular/animations"] }, "sha512-JDBPFi8OWIFw6+2F2pe/KD7OG7DvXLS73pt4zO/KjBB31jBDGpIF+7W6L89LfNWtjjeAvyHfvx7c1TbatikMKQ=="],
 
-    "@angular/router": ["@angular/router@22.3.2", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/common": "22.3.2", "@angular/core": "22.3.2", "@angular/platform-browser": "22.3.2", "rxjs": "^6.5.3 || ^7.4.0" } }, "sha512-0nShDfuXbor2rI4XBaPc8LrszTwH8s2rNbpEDECQ6iAJYNYH3VUXghraG0tuadL8l8O+rfuTkGXocQGaAiSKIA=="],
+    "@angular/router": ["@angular/router@22.3.3", "", { "dependencies": { "tslib": "^2.3.0" }, "peerDependencies": { "@angular/common": "22.3.3", "@angular/core": "22.3.3", "@angular/platform-browser": "22.3.3", "rxjs": "^6.5.3 || ^7.4.0" } }, "sha512-hSwL0BH5ooWURKyliALedDzbBGlMxir6xBGZXUGVE63DbuobtvXvpIdgDg27+xqAhKRqc/acL+qCpjDq+FMxlw=="],
 
     "@apidevtools/json-schema-ref-parser": ["@apidevtools/json-schema-ref-parser@11.9.3", "", { "dependencies": { "@jsdevtools/ono": "^7.1.3", "@types/json-schema": "^7.0.15", "js-yaml": "^4.1.0" } }, "sha512-60vepv88RwcJtSHrD6MjIL6Ta3SOYbgfnkHb+ppAVK+o9mXprRtulx7VlRl3lN3bbvysAfCS7WMVfhUYemB0IQ=="],
 
@@ -322,9 +322,9 @@
 
     "@parcel/watcher-win32-x64": ["@parcel/watcher-win32-x64@2.6.0", "", { "os": "win32", "cpu": "x64" }, "sha512-cA+/pXV2YkfxlIcXOQ5fSWqAzzPyD78/x5qbK/I0vUkrlYHA8TIz+MXjAbGouguKVSI4bOmkTSJ1/poVSsgt+A=="],
 
-    "@prismatic-io/embedded": ["@prismatic-io/embedded@4.14.1", "", { "dependencies": { "@prismatic-io/translations": "^2.14.3", "json-schema-to-typescript": "^16.0.0", "lodash.merge": "4.6.2", "url-join": "6.0.0" }, "bin": { "generate-types": "bin/generate-types.js" } }, "sha512-Li/9z/CHxQ5XZxp4OPQZDHBylaf+2Q3ECHQYWGPx9cp9PEvpWY/+PJn4q8DHq8qdHCZFaAJgICJUniNuqSunhg=="],
+    "@prismatic-io/embedded": ["@prismatic-io/embedded@4.15.0", "", { "dependencies": { "@prismatic-io/translations": "^2.14.3", "json-schema-to-typescript": "^16.0.0", "lodash.merge": "4.6.2", "url-join": "6.0.0" }, "bin": { "generate-types": "bin/generate-types.js" } }, "sha512-fcqY4B0fJU1VtlTl3V82sZJ/qCITZPowoqRe+PgxNzhO2RiGkDDho8F5YKQWOCZeW9BcyjT/wQyRa6LTW7wouQ=="],
 
-    "@prismatic-io/solis-core": ["@prismatic-io/solis-core@0.1.0", "", { "dependencies": { "capnweb": "0.12.0" } }, "sha512-kN3+8iV+E+o9JPN2ucv7diV7ZLoF3aoafcOpCkzefLCLQuJtzJX9UCMgyZiIMOklmCQ+O8chfUmWjJJ7jH3oRQ=="],
+    "@prismatic-io/solis-core": ["@prismatic-io/solis-core@0.2.1", "", { "dependencies": { "capnweb": "0.12.0" } }, "sha512-G4yMoHxMS3uzbJkm8bRjVAM//lhrLrg6Mw4hv5j7AmLgiNoLrQZElMYuGmvWt9cbX0PChGlPknujssge5NK+Sg=="],
 
     "@prismatic-io/translations": ["@prismatic-io/translations@2.14.3", "", {}, "sha512-k6StEekOPtAgi/tjOGEiqz7sUk8SSzYL4Gv9R8kpCIw63krbJ+P4UooMraxuLhrF3lJ9G9k+ZMJ4dS2mOJl1kQ=="],
 
@@ -362,7 +362,7 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.0.1", "", {}, "sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw=="],
 
-    "@schematics/angular": ["@schematics/angular@22.3.0", "", { "dependencies": { "@angular-devkit/core": "22.3.0", "@angular-devkit/schematics": "22.3.0", "jsonc-parser": "3.3.1", "oxc-parser": "0.158.0", "typescript": "6.0.3" } }, "sha512-SqnAJfBfDHuoUMDrhMIpkIYQiDI8mgJuQC8YcEzynbWG+eIsmuS17CgYKj69J7o/9ndEQU9lIi9nAEOYDlLVKQ=="],
+    "@schematics/angular": ["@schematics/angular@22.3.1", "", { "dependencies": { "@angular-devkit/core": "22.3.1", "@angular-devkit/schematics": "22.3.1", "jsonc-parser": "3.3.1", "oxc-parser": "0.158.0", "typescript": "6.0.3" } }, "sha512-HGOsi3ymbp3Dzc/8YrKl547uK1VAa8EPj1hzd9FFS2lnVU12dtFqaGONC00aOXxfiLU+veFJfgTxMwT8nbNP5A=="],
 
     "@tybys/wasm-util": ["@tybys/wasm-util@0.10.4", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A=="],
 
