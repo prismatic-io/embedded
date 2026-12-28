@@ -1,0 +1,17 @@
+{
+  "name": "remote-runtime-poc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "node": "node consumers/node/cli.mjs",
+    "test": "node --test tests/proof.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "browser:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "vite": "6.4.5"
+  }
+}

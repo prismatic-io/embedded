@@ -8,6 +8,8 @@ const common = {
     index: "src/index.ts",
     protocol: "src/protocol/index.ts",
     testing: "src/testing/index.ts",
+    runtime: "src/runtime/index.ts",
+    node: "src/node.ts",
   },
   clean: false,
   minify: true,

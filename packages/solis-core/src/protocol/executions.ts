@@ -124,6 +124,8 @@ export interface ExecutionStepsInput extends ExecutionScope {
 }
 
 export interface ExecutionLogsInput extends ExecutionScope {
+  /** Requires the remote runtime's recentExecutionLogs capability. Defaults to false. */
+  newestFirst?: boolean;
   /** Raw sectionId, not the section's global ID. */
   sectionId?: string;
   unsectioned?: boolean;
@@ -174,7 +176,7 @@ export interface ExecutionsApi {
   sections(
     input: ExecutionScope,
   ): Promise<ExecutionObservation<ExecutionPage<ExecutionSection>>>;
-  /** Chronological logs, oldest first. Filters apply before pagination. */
+  /** Oldest first unless newestFirst is requested. Filters apply before pagination. */
   logs(
     input: ExecutionLogsInput,
   ): Promise<ExecutionObservation<ExecutionPage<ExecutionLog>>>;

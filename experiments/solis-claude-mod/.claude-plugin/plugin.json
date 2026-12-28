@@ -1,0 +1,6 @@
+{
+  "name": "solis-history",
+  "version": "0.1.0",
+  "description": "Read-only Prismatic execution history via the frontend-deployed Solis runtime",
+  "author": { "name": "Prismatic" }
+}

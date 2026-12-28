@@ -23,6 +23,14 @@ export default defineConfig({
           include: ["src/testing/**/*.spec.ts"],
         },
       },
+      {
+        extends: true,
+        test: {
+          name: "runtime",
+          environment: "node",
+          include: ["src/runtime/**/*.spec.ts", "src/node/**/*.spec.ts"],
+        },
+      },
     ],
   },
 });

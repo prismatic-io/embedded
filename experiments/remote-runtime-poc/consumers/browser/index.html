@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><title>Remote runtime consumer</title></head><body>
+<h1>Synthetic score consumer</h1>
+<button id="run">New session</button><pre id="output"></pre>
+<script type="module">
+import { openSession } from "./loader.mjs";
+window.openSession = openSession;
+let session;
+document.querySelector("#run").onclick = async () => {
+  session?.dispose();
+  session = await openSession();
+  document.querySelector("#output").textContent = JSON.stringify(await session.score({ points: 3 }));
+};
+</script>
+</body></html>

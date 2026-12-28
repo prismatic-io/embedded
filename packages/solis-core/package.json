@@ -60,6 +60,26 @@
         "default": "./dist/testing.cjs"
       }
     },
+    "./runtime": {
+      "import": {
+        "types": "./dist/runtime.d.mts",
+        "default": "./dist/runtime.mjs"
+      },
+      "require": {
+        "types": "./dist/runtime.d.cts",
+        "default": "./dist/runtime.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node.d.mts",
+        "default": "./dist/node.mjs"
+      },
+      "require": {
+        "types": "./dist/node.d.cts",
+        "default": "./dist/node.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -74,8 +94,12 @@
     "lint:fix": "biome lint --write .",
     "check": "biome check --write .",
     "check:ci": "biome check .",
+    "check:runtime": "biome check src/runtime src/node src/node.ts proof",
     "typecheck": "tsc",
+    "typecheck:runtime": "tsc -p tsconfig.runtime.json",
     "test": "vitest run",
+    "proof:runtime": "bun run build && bun run proof:runtime:built",
+    "proof:runtime:built": "node proof/runtime.mjs",
     "knip": "knip",
     "publint": "publint",
     "attw": "attw --pack . --profile node16",
@@ -112,6 +136,28 @@
       "name": "testing (CJS)",
       "path": "dist/testing.cjs",
       "limit": "26.8 KB"
+    },
+    {
+      "name": "runtime (ESM)",
+      "path": "dist/runtime.mjs",
+      "limit": "500 B"
+    },
+    {
+      "name": "runtime (CJS)",
+      "path": "dist/runtime.cjs",
+      "limit": "800 B"
+    },
+    {
+      "name": "node (ESM)",
+      "path": "dist/node.mjs",
+      "limit": "8 KB",
+      "ignore": ["node:crypto", "node:fs/promises", "node:os", "node:path", "node:url"]
+    },
+    {
+      "name": "node (CJS)",
+      "path": "dist/node.cjs",
+      "limit": "9 KB",
+      "ignore": ["node:crypto", "node:fs/promises", "node:os", "node:path", "node:url"]
     }
   ],
   "dependencies": {

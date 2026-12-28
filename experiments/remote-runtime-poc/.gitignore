@@ -1,0 +1,5 @@
+node_modules/
+server/public/modules/
+server/public/manifest.json
+server/public/manifest.next
+.cache/

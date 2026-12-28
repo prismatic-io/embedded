@@ -1,0 +1,37 @@
+{
+  "name": "solis-mcp-connections-node",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "start": "tsx server.ts",
+    "demo": "tsx demo.ts",
+    "config:demo": "tsx print-config.ts",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "test": "tsx --test server.test.ts",
+    "build:harness": "vite build --config vite.harness.config.ts",
+    "test:browser": "bun run build:harness && tsx browser.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.0.0",
+    "@modelcontextprotocol/ext-apps": "2.0.3",
+    "@modelcontextprotocol/server": "2.0.0",
+    "@prismatic-io/solis-core": "file:../../packages/solis-core",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.11",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "playwright": "^1.58.0",
+    "tsx": "^4.20.0",
+    "typescript": "^6.0.3",
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}
