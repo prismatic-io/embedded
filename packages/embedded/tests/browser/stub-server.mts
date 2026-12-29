@@ -36,11 +36,10 @@ const handlers = [
       },
     }),
   ),
-  http.get("/integration-marketplace/*", () =>
+  http.get("/embed/integration-marketplace/*", () =>
     HttpResponse.html(INTEGRATION_MARKETPLACE_STUB),
   ),
-  http.get("/embedded", () => HttpResponse.html(EMBEDDED_PRELOAD_STUB)),
-  http.get("/embedded/*", () => HttpResponse.html(EMBEDDED_PRELOAD_STUB)),
+  http.get("/embed/preload/", () => HttpResponse.html(EMBEDDED_PRELOAD_STUB)),
 ];
 
 export const startStubServer = async (): Promise<{

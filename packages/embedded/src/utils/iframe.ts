@@ -19,6 +19,14 @@ export const EMBEDDED_OVERLAY_VISIBLE_CLASS = `${EMBEDDED_OVERLAY_CLASS}--is_vis
 export const EMBEDDED_POPOVER_CLASS = "pio__popover";
 export const EMBEDDED_POPOVER_CLOSE_CLASS = "pio__closeBtn";
 
+/**
+ * The URL of a Prismatic app page that the SDK loads in an iframe. The app
+ * serves these pages under `/embed/`. Backend paths, such as
+ * `/embedded/authenticate` and `/api`, do not use this.
+ */
+export const embedUrl = (prismaticUrl: string, route: string) =>
+  urlJoin(prismaticUrl, "embed", route);
+
 export const getIframeContainerElement = (selector: string) =>
   document.querySelector(selector);
 
@@ -86,7 +94,7 @@ export const setIframe = (
     );
   }
 
-  const iframeSrc = `${urlJoin(state.prismaticUrl, route)}?${queryParams}`;
+  const iframeSrc = `${embedUrl(state.prismaticUrl, route)}?${queryParams}`;
 
   iframeContainerElement.innerHTML = /* html */ `
     <iframe
