@@ -1,43 +1,115 @@
 <div align="center">
-  <img src="https://prismatic.io/favicon-48x48.png" />
-  <h1>@prismatic-io/embedded</h1>
+  <img src="https://prismatic.io/favicon-48x48.png" alt="Prismatic" />
+  <h1>Prismatic embedded SDKs</h1>
 </div>
 
-`@prismatic-io/embedded` allows you to to embed Prismatic's [integration marketplace](https://prismatic.io/docs/instances/integration-marketplace/) and [workflow builder](https://prismatic.io/docs/embed/workflow-builder/workflow-builder/) within your web application, giving your customers the ability to manage integrations, instances, and connectors you've built in Prismatic.
+These TypeScript SDKs let your customers set up and manage [Prismatic](https://prismatic.io/docs/) integrations from inside your web app. You can show Prismatic's integration marketplace and embedded workflow builder in an iframe, or use the headless SDK, Solis, to build the marketplace and configuration screens yourself.
 
-## What is Prismatic?
+| Package | Use it when |
+| --- | --- |
+| [`@prismatic-io/embedded`](https://www.npmjs.com/package/@prismatic-io/embedded) | You want Prismatic's hosted screens (marketplace, embedded workflow builder, dashboard, connections, and logs) in an iframe or popover. |
+| [`@prismatic-io/solis-react`](https://www.npmjs.com/package/@prismatic-io/solis-react) | You want to build the marketplace and configuration screens with your own React components. |
+| [`@prismatic-io/solis-core`](https://www.npmjs.com/package/@prismatic-io/solis-core) | You want to build those screens in another framework, or without one. |
 
-Prismatic is the leading embedded iPaaS, enabling B2B SaaS teams to ship product integrations faster and with less dev time. The only embedded iPaaS that empowers both developers and non-developers with tools for the complete integration lifecycle, Prismatic includes low-code and code-native building options, deployment and management tooling, and self-serve customer tools.
+You can use hosted and headless screens in the same app. For a comparison, see [Choosing headless or hosted](https://prismatic.io/docs/embed/#choosing-headless-or-hosted).
 
-Prismatic's unparalleled versatility lets teams deliver any integration from simple to complex in one powerful platform. SaaS companies worldwide, from startups to Fortune 500s, trust Prismatic to help connect their products to the other products their customers use.
+## Quick start
 
-With Prismatic, you can:
+All three packages authenticate the signed-in user with a JWT that your backend signs. Before you use the examples below, follow [Embedded authentication](https://prismatic.io/docs/embed/authentication/) to create a signing key and generate tokens.
 
-- Build [integrations](https://prismatic.io/docs/integrations/) using our [intuitive low-code designer](https://prismatic.io/docs/integrations/low-code-integration-designer/) or [code-native](https://prismatic.io/docs/integrations/code-native/) approach in your preferred IDE
-- Leverage pre-built [connectors](https://prismatic.io/docs/components/) for common integration tasks, or develop custom connectors using our TypeScript SDK
-- Embed a native [integration marketplace](https://prismatic.io/docs/embed/) in your product for customer self-service
-- Configure and deploy customer-specific integration instances with powerful configuration tools
-- Support customers efficiently with comprehensive [logging, monitoring, and alerting](https://prismatic.io/docs/monitor-instances/)
-- Run integrations in a secure, scalable infrastructure designed for B2B SaaS
-- Customize the platform to fit your product, industry, and development workflows
+### Hosted screens
 
-## Who uses Prismatic?
+```bash
+npm install @prismatic-io/embedded
+```
 
-Prismatic is built for B2B software companies that need to provide integrations to their customers. Whether you're a growing SaaS startup or an established enterprise, Prismatic's platform scales with your integration needs.
+```javascript
+import prismatic from "@prismatic-io/embedded";
 
-Our platform is particularly powerful for teams serving specialized vertical markets. We provide the flexibility and tools to build exactly the integrations your customers need, regardless of the systems you're connecting to or how unique your integration requirements may be.
+prismatic.init();
 
-## What kind of integrations can you build using Prismatic?
+// `token` is the JWT your backend signed for this user
+await prismatic.authenticate({ token });
 
-Prismatic supports integrations of any complexity - from simple data syncs to sophisticated, industry-specific solutions. Teams use it to build integrations between any type of system, whether modern SaaS or legacy with standard or custom protocols. Here are some example use cases:
+prismatic.showMarketplace({ selector: "#integration-marketplace" });
+```
 
-- Connect your product with customers' ERPs, CRMs, and other business systems
-- Process data from multiple sources with customer-specific transformation requirements
-- Automate workflows with customizable triggers, actions, and schedules
-- Handle complex authentication flows and data mapping scenarios
+The marketplace opens in an iframe inside the element that matches `selector`, so that element must already be on the page.
 
-For information on the Prismatic platform, check out our [website](https://prismatic.io/) and [docs](https://prismatic.io/docs/).
+To show the embedded workflow builder instead, call [`prismatic.showWorkflows()`](https://prismatic.io/docs/embed/workflow-builder/workflow-builder/). It's disabled for all customers by default, so enable it for the customer first.
+
+If your organization is outside the default US region or uses a custom domain, pass [`prismaticUrl`](https://prismatic.io/docs/embed/get-started/install-embedded-sdk/#initialize-the-prismatic-client) to `init()`.
+
+### Headless (Solis)
+
+```bash
+npm install @prismatic-io/solis-react
+```
+
+This example lists the first page of integrations in your marketplace by name:
+
+```tsx
+import { PrismaticProvider, useMarketplace } from "@prismatic-io/solis-react";
+
+export const Integrations = ({ token }: { token: string }) => (
+  <PrismaticProvider prismaticUrl="https://app.prismatic.io" auth={{ token }}>
+    <Marketplace />
+  </PrismaticProvider>
+);
+
+const Marketplace = () => {
+  const marketplace = useMarketplace({});
+  if (marketplace.status === "loading") return <p>Loading…</p>;
+  if (marketplace.status === "error") return <p>{marketplace.error.message}</p>;
+  return (
+    <ul>
+      {marketplace.data.items.map((item) => (
+        <li key={item.id}>{item.status === "success" ? item.data.name : item.status}</li>
+      ))}
+    </ul>
+  );
+};
+```
+
+The [`solis-react` README](https://github.com/prismatic-io/embedded/blob/main/packages/solis-react/README.md) describes every hook. If you don't use React, see [Building configuration UIs in Angular, Vue, and Svelte](https://prismatic.io/docs/embed/headless/other-frameworks/).
+
+## Documentation
+
+- [Embedding overview](https://prismatic.io/docs/embed/)
+- [Install the embedded SDK](https://prismatic.io/docs/embed/get-started/install-embedded-sdk/)
+- [Embed the marketplace](https://prismatic.io/docs/embed/marketplace/)
+- [Add the embedded workflow builder](https://prismatic.io/docs/embed/workflow-builder/workflow-builder/)
+- [Embed other screens](https://prismatic.io/docs/embed/additional-screens/): dashboard, connections, components, and logs
+- [Theming](https://prismatic.io/docs/embed/theming/) and [translations](https://prismatic.io/docs/embed/translations-and-internationalization/)
+- [Headless SDK (Solis) overview](https://prismatic.io/docs/embed/headless/), [installation](https://prismatic.io/docs/embed/headless/install/), and [React guide](https://prismatic.io/docs/embed/headless/react/)
+
+## Examples
+
+- [React example app](https://github.com/prismatic-io/embedded/tree/main/examples/example-embedded-app): hosted screens, headless configuration, one-click connect, and workflow contexts
+- [Angular example app](https://github.com/prismatic-io/embedded/tree/main/examples/angular-app): hosted marketplace and a headless marketplace built on `solis-core`
+
+## AI coding assistants
+
+If you use an AI coding assistant, the `prismatic-embedded` skill can guide it through authentication, embedded SDK setup, and theming. Install it from [prismatic-io/agent-skills](https://github.com/prismatic-io/agent-skills):
+
+```bash
+npx skills add prismatic-io/agent-skills
+```
+
+For the other available skills, see the [agent skills docs](https://prismatic.io/docs/agent-skills/).
+
+## Local development
+
+The three packages are in `packages/`, in one Bun workspace. [mise](https://mise.jdx.dev/) installs the pinned tool versions and runs the tasks in [`mise.toml`](https://github.com/prismatic-io/embedded/blob/main/mise.toml):
+
+```bash
+mise install          # install Bun and Node.js
+mise run install      # install dependencies
+mise run build        # build every package
+mise run test         # test @prismatic-io/embedded
+mise run test:solis   # test the Solis packages
+```
 
 ## License
 
-This repository is MIT licensed.
+This repository is [MIT licensed](https://github.com/prismatic-io/embedded/blob/main/LICENSE).
