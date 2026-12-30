@@ -4,6 +4,8 @@ React hooks for embedding Prismatic without its UI. Your app renders everything.
 SDK talks to a hidden Prismatic frame, caches what it reads, keeps it live, and cleans
 up after your components unmount.
 
+For setup and guides, see the [headless SDK docs](https://prismatic.io/docs/embed/headless/).
+
 ## Quickstart
 
 Wrap your app once, then read with hooks.
